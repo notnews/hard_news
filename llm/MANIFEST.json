@@ -1,0 +1,377 @@
+{
+ "all": {
+  "batch": 50,
+  "calls": 12429,
+  "definition_version": "vtna-hard-soft-geography-2020",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "580aef6a4e71ebc643482927f93a482b72f2ee8461150672638faedaf1b8d4aa",
+  "purpose": "frozen_rubric_archive",
+  "rates_usd_per_million": {
+   "cached": 0.002,
+   "input": 0.1,
+   "output": 0.2
+  },
+  "rows": 627139,
+  "rows_in_file": 724363,
+  "seconds": 56693,
+  "spend": {
+   "cap_usd": 30.0,
+   "exposure_usd": 19.2291186,
+   "reported_usd": 17.31610486
+  },
+  "status": {
+   "classified": 612438,
+   "insufficient_evidence": 5666,
+   "missing_in_response": 1,
+   "unknown_outcome": 9034
+  },
+  "workers": 12
+ },
+ "all_retry": {
+  "batch": 50,
+  "calls": 188,
+  "definition_version": "vtna-hard-soft-geography-2020",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "580aef6a4e71ebc643482927f93a482b72f2ee8461150672638faedaf1b8d4aa",
+  "purpose": "frozen_rubric_archive",
+  "rates_usd_per_million": {
+   "cached": 0.002,
+   "input": 0.1,
+   "output": 0.2
+  },
+  "rows": 9434,
+  "rows_in_file": 733797,
+  "rubric": "paper",
+  "seconds": 861,
+  "spend": {
+   "cap_usd": 30.0,
+   "exposure_usd": 19.4568507,
+   "reported_usd": 17.535751960000002
+  },
+  "status": {
+   "classified": 9343,
+   "insufficient_evidence": 90,
+   "missing_in_response": 1
+  },
+  "workers": 8
+ },
+ "captions_all": {
+  "batch": 20,
+  "calls": 571,
+  "definition_version": "vtna-hard-soft-geography-2020",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "247d5303089db402aab7659c81dab57682d8976cc21536b2e456c98289324bc7",
+  "rows": 10754,
+  "seconds": 195,
+  "spend": {
+   "cap_usd": 5.0,
+   "exposure_usd": 1.2854934,
+   "reported_usd": 1.23505565
+  },
+  "status": {
+   "classified": 7535,
+   "excerpt_not_in_text": 93,
+   "insufficient_evidence": 25,
+   "invalid_response:ResponseError": 20,
+   "not_story": 3081
+  }
+ },
+ "captions_all_retry": {
+  "batch": 2,
+  "calls": 10,
+  "definition_version": "vtna-hard-soft-geography-2020",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "247d5303089db402aab7659c81dab57682d8976cc21536b2e456c98289324bc7",
+  "rows": 20,
+  "seconds": 24,
+  "spend": {
+   "cap_usd": 5.0,
+   "exposure_usd": 1.3042740000000002,
+   "reported_usd": 1.239079712
+  },
+  "status": {
+   "classified": 18,
+   "not_story": 2
+  }
+ },
+ "captions_notnews": {
+  "batch": 2,
+  "calls": 104,
+  "definition_version": "vtna-hard-soft-geography-2020",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "86eab727cb91ce9084dd8514e175de28a5f2e98c1bb86ad54d761a72086d4f99",
+  "rows": 176,
+  "rubric": "notnews",
+  "seconds": 216,
+  "spend": {
+   "cap_usd": 5.0,
+   "exposure_usd": 2.3142603,
+   "reported_usd": 2.1969876360000002
+  },
+  "status": {
+   "classified": 87,
+   "discordant": 78,
+   "invalid_response:Evidence for political_relevance is not in the supplied arti": 6,
+   "invalid_response:Evidence for societal_focus is not in the supplied article": 5
+  }
+ },
+ "captions_pilot": {
+  "all": {
+   "batch": 2,
+   "calls": 113,
+   "definition_version": "vtna-hard-soft-geography-2020",
+   "model": "muse-spark-1.3-contributor",
+   "prompt_sha": "247d5303089db402aab7659c81dab57682d8976cc21536b2e456c98289324bc7",
+   "rows": 225,
+   "seconds": 0,
+   "spend": {
+    "cap_usd": 2.0,
+    "exposure_usd": 0.2257724,
+    "reported_usd": 0.21463479800000002
+   },
+   "status": {
+    "classified": 160,
+    "excerpt_not_in_text": 4,
+    "not_story": 61
+   }
+  },
+  "k0": {
+   "batch": 30,
+   "calls": 8,
+   "definition_version": "vtna-hard-soft-geography-2020",
+   "model": "muse-spark-1.3-contributor",
+   "prompt_sha": "247d5303089db402aab7659c81dab57682d8976cc21536b2e456c98289324bc7",
+   "rows": 225,
+   "seconds": 0,
+   "spend": {
+    "cap_usd": 2.0,
+    "exposure_usd": 0.2257724,
+    "reported_usd": 0.21463479800000002
+   },
+   "status": {
+    "classified": 165,
+    "excerpt_not_in_text": 1,
+    "insufficient_evidence": 2,
+    "not_story": 57
+   }
+  },
+  "k1": {
+   "batch": 20,
+   "calls": 12,
+   "definition_version": "vtna-hard-soft-geography-2020",
+   "model": "muse-spark-1.3-contributor",
+   "prompt_sha": "247d5303089db402aab7659c81dab57682d8976cc21536b2e456c98289324bc7",
+   "rows": 225,
+   "seconds": 0,
+   "spend": {
+    "cap_usd": 2.0,
+    "exposure_usd": 0.2257724,
+    "reported_usd": 0.21463479800000002
+   },
+   "status": {
+    "classified": 161,
+    "excerpt_not_in_text": 7,
+    "insufficient_evidence": 1,
+    "not_story": 56
+   }
+  },
+  "k2": {
+   "batch": 12,
+   "calls": 19,
+   "definition_version": "vtna-hard-soft-geography-2020",
+   "model": "muse-spark-1.3-contributor",
+   "prompt_sha": "247d5303089db402aab7659c81dab57682d8976cc21536b2e456c98289324bc7",
+   "rows": 225,
+   "seconds": 0,
+   "spend": {
+    "cap_usd": 2.0,
+    "exposure_usd": 0.2257724,
+    "reported_usd": 0.21463479800000002
+   },
+   "status": {
+    "classified": 160,
+    "excerpt_not_in_text": 5,
+    "insufficient_evidence": 2,
+    "not_story": 58
+   }
+  }
+ },
+ "captions_retest": {
+  "batch": 20,
+  "calls": 299,
+  "definition_version": "vtna-hard-soft-geography-2020",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "247d5303089db402aab7659c81dab57682d8976cc21536b2e456c98289324bc7",
+  "rows": 300,
+  "seconds": 567,
+  "spend": {
+   "cap_usd": 5.0,
+   "exposure_usd": 1.3982624000000001,
+   "reported_usd": 1.30984319
+  },
+  "status": {
+   "classified": 294,
+   "not_story": 6
+  }
+ },
+ "notnews_pilot": {
+  "batch": 30,
+  "calls": 4,
+  "definition_version": "public-affairs-two-axis-v1",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "73d3cf7b666681da500e47321dd0fe3e4c88f859734c9b0643d54902a73a5b69",
+  "purpose": "frozen_rubric_pilot",
+  "rates_usd_per_million": {
+   "cached": 0.002,
+   "input": 0.1,
+   "output": 0.2
+  },
+  "rows": 100,
+  "rubric": "notnews",
+  "seconds": 60,
+  "spend": {
+   "cap_usd": 6.0,
+   "exposure_usd": 3.8619624000000004,
+   "reported_usd": 3.3769846460000004
+  },
+  "status": {
+   "classified": 44,
+   "discordant": 49,
+   "invalid_response:Evidence for political_relevance is not in the supplied arti": 6,
+   "invalid_response:Evidence for societal_focus is not in the supplied article": 1
+  },
+  "workers": 4
+ },
+ "notnews_sample": {
+  "batch": 30,
+  "calls": 174,
+  "definition_version": "public-affairs-two-axis-v1",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "73d3cf7b666681da500e47321dd0fe3e4c88f859734c9b0643d54902a73a5b69",
+  "purpose": "frozen_rubric_sample",
+  "rates_usd_per_million": {
+   "cached": 0.002,
+   "input": 0.1,
+   "output": 0.2
+  },
+  "rows": 5200,
+  "rubric": "notnews",
+  "seconds": 1467,
+  "spend": {
+   "cap_usd": 8.0,
+   "exposure_usd": 4.8661918,
+   "reported_usd": 4.350292746
+  },
+  "status": {
+   "classified": 2367,
+   "discordant": 2472,
+   "insufficient_evidence": 33,
+   "invalid_response:Evidence for political_relevance is not in the supplied arti": 267,
+   "invalid_response:Evidence for societal_focus is not in the supplied article": 61
+  },
+  "workers": 6
+ },
+ "pilot": {
+  "calls": 7,
+  "definition_version": "vtna-hard-soft-geography-2020",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "660fedd448daca343ed5f2be5a629f538edba77149a09c36745eaa0add81fe03",
+  "purpose": "codebook_pilot",
+  "rates_usd_per_million": {
+   "cached": 0.002,
+   "input": 0.1,
+   "output": 0.2
+  },
+  "rows": 200,
+  "seconds": 90,
+  "spend": {
+   "cap_usd": 1.0,
+   "exposure_usd": 0.0101153,
+   "reported_usd": 0.0101153
+  },
+  "status": {
+   "classified": 181,
+   "evidence_not_in_text": 14,
+   "insufficient_evidence": 5
+  }
+ },
+ "sample": {
+  "batch": 30,
+  "calls": 174,
+  "definition_version": "vtna-hard-soft-geography-2020",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "660fedd448daca343ed5f2be5a629f538edba77149a09c36745eaa0add81fe03",
+  "purpose": "frozen_rubric_sample",
+  "rates_usd_per_million": {
+   "cached": 0.002,
+   "input": 0.1,
+   "output": 0.2
+  },
+  "rows": 5200,
+  "seconds": 78,
+  "spend": {
+   "cap_usd": 1.0,
+   "exposure_usd": 0.684976,
+   "reported_usd": 0.5119945100000001
+  },
+  "status": {
+   "classified": 4909,
+   "evidence_not_in_text": 250,
+   "insufficient_evidence": 41
+  },
+  "workers": 6
+ },
+ "years_2020_2025": {
+  "batch": 50,
+  "calls": 970,
+  "definition_version": "vtna-hard-soft-geography-2020",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "580aef6a4e71ebc643482927f93a482b72f2ee8461150672638faedaf1b8d4aa",
+  "purpose": "frozen_rubric_archive",
+  "rates_usd_per_million": {
+   "cached": 0.002,
+   "input": 0.1,
+   "output": 0.2
+  },
+  "rows": 48612,
+  "rows_in_file": 97224,
+  "rubric": "paper",
+  "seconds": 259,
+  "spend": {
+   "cap_usd": 28.0,
+   "exposure_usd": 14.6683871,
+   "reported_usd": 12.962005020000001
+  },
+  "status": {
+   "classified": 48163,
+   "insufficient_evidence": 449
+  },
+  "workers": 4
+ },
+ "years_2020_2025_pilot": {
+  "batch": 50,
+  "calls": 6,
+  "definition_version": "vtna-hard-soft-geography-2020",
+  "model": "muse-spark-1.3-contributor",
+  "prompt_sha": "580aef6a4e71ebc643482927f93a482b72f2ee8461150672638faedaf1b8d4aa",
+  "purpose": "frozen_rubric_archive_pilot",
+  "rates_usd_per_million": {
+   "cached": 0.002,
+   "input": 0.1,
+   "output": 0.2
+  },
+  "rows": 300,
+  "rubric": "paper",
+  "seconds": 73,
+  "spend": {
+   "cap_usd": 13.0,
+   "exposure_usd": 11.2224991,
+   "reported_usd": 9.762896828
+  },
+  "status": {
+   "classified": 299,
+   "insufficient_evidence": 1
+  },
+  "workers": 4
+ }
+}

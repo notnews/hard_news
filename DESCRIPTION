@@ -1,0 +1,44 @@
+Package: notwork
+Type: Project
+Title: Hard News: The Softening of Network Television News
+Version: 0.2.0
+Authors@R: c(
+    person("Gaurav", "Sood", role = c("aut", "cre"), email = "soodoku@users.noreply.github.com"),
+    person("Daniel", "Weitzel", role = "aut"))
+Description: Data, analyses, and manuscript for a paper measuring how much of
+    network evening news is unrelated to politics and how its geographic focus
+    has changed, from a crowd-coded sample of Vanderbilt Television News Archive
+    abstracts, 1968-2019.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports:
+    assertr,
+    broom,
+    digest,
+    dplyr,
+    forcats,
+    ggplot2,
+    irr,
+    kableExtra,
+    modelsummary,
+    purrr,
+    rater,
+    readr,
+    rlang,
+    rprojroot,
+    scales,
+    stringdist,
+    stringr,
+    survey,
+    tibble,
+    tidyr
+Suggests:
+    dsl,
+    lintr,
+    renv,
+    styler,
+    testthat,
+    withr
+Config/testthat/edition: 3
+Remotes:
+    naoki-egami/dsl

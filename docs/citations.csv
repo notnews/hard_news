@@ -1,0 +1,44 @@
+key,draft_citation,status,source,note
+pew2019,"Pew Research Center (2019), Network News Fact Sheet, no institution or URL",corrected,https://www.pewresearch.org/journalism/fact-sheet/network-news/,Read (Wayback 2019-07-15 capture): gives audience counts only (5.3 million per evening newscast in 2018) and no ranking; cited for audience size. Last updated 2023-09-14
+pew2020,"Pew Research Center (2020), Election News Pathways project, no institution or URL",corrected,https://www.pewresearch.org/journalism/2020/01/24/u-s-media-polarization-and-the-2020-election-a-nation-divided/,Read: the title the draft used is section 2 of the report U.S. Media Polarization and the 2020 Election; all-adults past-week political news: Fox 39 CNN 39 NBC 34 ABC 33 CBS 30 of 30 sources
+curran2009media,"Curran, Iyengar, Lund and Salovaara-Moring (2009), EJC 24(1): 5-26",verified_doi,10.1177/0267323108098943,Full text not accessible (SAGE); the draft's 27 percent soft could not be verified; the companion paper iyengar2010crossnational reports the same 2007 content analysis
+iyengar2010crossnational,new,verified_doi,10.1080/17457289.2010.490707,Read in full: ABC and NBC evening news four weeks March-April 2007; Table 1 US hard news 0.64 of stories (soft 0.36) and international 0.22
+lynch1996vanderbilt,"Lynch (1996), HJFRT 16(1): 81-83",corrected,10.1080/01439689600260131,The earlier DOI (10.1080/01439689600260091) belongs to a different article in the same issue; text not accessible (T&F)
+vtna_about,new,verified_other,https://tvnews.vanderbilt.edu/about,Archive began 5 August 1968; core collection ABC CBS NBC since 1968 CNN 1994 Fox 2004
+soodlaohaprapanon2020,"Sood and Laohaprapanon (2020), @data entry V3",corrected,10.7910/DVN/BP2JXU,Dataverse API: V4 released 2026-05-17; CC0 1.0; entry type @misc because apsr.bst has no @data
+zaller2003new,"Zaller (2003), Political Communication 20(2): 109-130",verified_doi,10.1080/10584600390211136,Read in full: the quoted definition is Zaller's own in note 1 p. 129; page added to the citation
+baum2006oprah,"Baum and Jamison (2006), JOP 68(4): 946-959",verified_doi,10.1111/j.1468-2508.2006.00482.x,Read (journal-posted preprint): uses soft news media for outlets such as daytime talk shows and quotes Zaller's definition for content
+hallin1990whatever,"Hallin (1990), Media and Values 50: 2-4",corrected,https://www.medialit.org/reading-room/whatever-happened-news,Read (reprint): supports widely regarded but Hallin calls the golden-age view romanticized; the text now says so; pages not verifiable
+hallin1992soundbite,new,verified_doi,10.1111/j.1460-2466.1992.tb00775.x,Sound bites fell from 43 to 9 seconds 1968-1988; cited with hallin1990 for the same caveat
+scott1992,new,verified_doi,10.1177/107769909206900214,Prior network hard/soft content analysis 1972-1987 from VTNA abstracts; finding characterized from memory not text
+slattery2001,new,verified_doi,10.1207/s15506878jobem4502_6,Prior network evening-news content analysis 1968-1996; finding characterized from memory not text
+hamilton2004,new,verified_doi,10.1515/9781400841417,Chapter 6 analyzes network evening news 1969-1998 (publisher description)
+hosseinmardi2025,new,verified_doi,10.1038/s41598-025-01046-7,13.4 million segments 2012-2022 from transcripts; networks stable while cable diverged
+reinemann2012,new,verified_doi,10.1177/1464884911427803,Review of hard/soft concepts: topic focus and style dimensions
+otto2017,new,verified_doi,10.1111/comt.12102,Framework separating sensationalism soft news infotainment and tabloidization
+althaus2002,new,verified_doi,10.1207/s15506878jobem4603_9,VTNA abstracts track newscast topics but underrepresent emerging topics
+edy2005,new,verified_doi,10.1177/107769900508200212,Abstracts represent news agendas adequately in aggregate
+eisensee2007,new,verified_doi,10.1162/qjec.122.2.693,Uses VTNA evening-news abstracts 1968-2002
+jones2013,new,verified_doi,10.1177/0093650211415845,Foreign-nation visibility in NBC Nightly News 1968-2006
+norris1995,new,verified_doi,10.1080/10584609.1995.9963084,Network news framing of the post-Cold War world; finding characterized from memory not text
+utley1997,new,verified_doi,10.2307/20047932,Foreign news minutes on the networks fell by about half late 1980s to mid 1990s
+gilardi2023,new,verified_doi,10.1073/pnas.2305016120,ChatGPT beat MTurk workers on several political annotation tasks
+ziems2024,new,verified_doi,10.1162/coli_a_00502,Zero-shot LLMs useful but rarely match supervised models across 25 CSS tasks
+pangakis2025,new,verified_doi,10.1609/icwsm.v19i1.35883,Automated annotation requires task-specific human validation
+halterman2025,new,verified_doi,10.1017/pan.2025.10017,LLMs as measurement instruments applied to real codebooks
+dawid1979,new,verified_doi,10.2307/2346806,Read (JSTOR scan): per-observer error-rate matrices and posterior class probabilities by EM; the paper pools crowd coders into one rater and says so
+passonneau2014,new,verified_doi,10.1162/tacl_a_00185,Annotation model over agreement coefficients
+paun2018,new,verified_doi,10.1162/tacl_a_00040,Comparison of Bayesian annotation models
+benoit2016,new,verified_doi,10.1017/S0003055416000058,Crowd codings reproduce expert measures of political text
+rosen1997a,"rosen1997 (On sampling with probability proportional to size)",corrected,10.1016/S0378-3758(96)00185-1,The inclusion-probability approximation is in the companion paper Asymptotic Theory for Order Sampling eq. 3.23 and 4.3; Rosen calls it a conjecture so the text says approximately
+lumley2004,new,verified_doi,10.18637/jss.v009.i08,The CRAN citation file's issue 1 is an error; JSS gives 9(8)
+lumley2026survey,new,verified_other,https://CRAN.R-project.org/package=survey,Package version 4.5 used
+angelopoulos2023,new,verified_doi,10.1126/science.adi6000,Read (arXiv v4): mean estimator with the rectifier; text now states the design-weighted census version
+egami2023,new,verified_doi,10.52202/075280-3000,NeurIPS 36 pp. 68589-68601; journal version conditionally accepted at AJPS not yet published
+rister2025,new,verified_doi,10.1177/00491241251333372,Applied DSL in a social-science venue
+fong2021,new,verified_doi,10.1017/pan.2020.38,Predicted variables as covariates carry measurement error
+hopkins2010,new,verified_doi,10.1111/j.1540-5907.2009.00428.x,Classify-and-count is biased for proportions
+chew2026noisy,new,verified_other,https://arxiv.org/abs/2607.15455,arXiv July 2026 (Chew and Williams not Egami et al.); noisy audit labels with an adjudicated subsample
+angelopoulos2026ppipp,new,verified_doi,10.1214/26-aoas2215,Annals of Applied Statistics 20(3): 2235-2252 September 2026 (Crossref)
+egami2026dsl,new,verified_other,https://naokiegami.com/paper/dsl_ss.pdf,Author-site working paper (live 2026-10-29); conditionally accepted at AJPS; no Crossref record
+notnews2026,new,verified_other,https://github.com/notnews/notnews,Software; rubric public-affairs-two-axis-v1 read from src/notnews/measurement.py at commit 3dd8211 (branch fix/measurement-training)

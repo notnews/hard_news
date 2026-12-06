@@ -1,0 +1,15 @@
+
+\begin{tabular}[t]{llrrrr}
+\toprule
+Archive field vs. printed range & Duration used & Segments & Median weight & Median duration & Median $\pi$\\
+\midrule
+Field equals printed range & Archive field & 4,636 & 170 & 170 & 0.01\\
+No printed range (specials) & Archive field & 159 & 3,630 & 3,630 & 0.22\\
+No printed range (specials) & Imputed & 27 & 21,720 & 3,740 & 0.72\\
+Field exceeds the printed range by 23 h 6 min & Printed range & 32 & 83,300 & 140 & 0.99\\
+Range of several hours, zero length, or 54 min apart & Archive field & 3 & 390 & 390 & 0.02\\
+Range of several hours, zero length, or 54 min apart & Imputed & 11 & 43,310 & 455 & 0.91\\
+Range of several hours, zero length, or 54 min apart & Printed range & 1 & 72,840 & 120 & 0.99\\
+End clock before start: field wrapped past midnight & Imputed & 331 & 86,160 & 160 & 1.00\\
+\bottomrule
+\end{tabular}
