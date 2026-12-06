@@ -41,9 +41,29 @@ plot_panel <- function(data, y_label) {
     theme_paper()
 }
 save_evidence(plot_panel(soft_like, "Share of airtime"), "definitions")
-main_three <- soft_like |>
-  dplyr::filter(definition %in% definition_labels[c("d1_posterior_coded", "d2_nonpolitical", "d3_soft")])
-save_evidence(plot_panel(main_three, "Share of airtime"), "definitions_main")
+axis_labels <- c(
+  d2_nonpolitical = "Concerns public affairs",
+  d4_nosocietal = "Explains broader social conditions or consequences"
+)
+annual <- outcomes |>
+  dplyr::filter(domain, coded, year %in% span) |>
+  dplyr::group_by(year) |>
+  dplyr::summarise(dplyr::across(dplyr::all_of(names(axis_labels)), \(x) stats::weighted.mean(1 - x, w_airtime))) |>
+  tidyr::pivot_longer(-year, names_to = "definition", values_to = "share") |>
+  dplyr::mutate(panel = axis_labels[definition])
+positive <- curves |>
+  dplyr::filter(definition %in% names(axis_labels)) |>
+  dplyr::transmute(year, panel = axis_labels[definition], share = 1 - fitted, lo = 1 - upper, hi = 1 - lower)
+plot_axes <- ggplot2::ggplot(positive, ggplot2::aes(year, share)) +
+  ggplot2::geom_ribbon(ggplot2::aes(ymin = lo, ymax = hi), fill = "#C9DCEC") +
+  ggplot2::geom_point(data = annual, colour = "grey35", size = 1.3) +
+  ggplot2::geom_line(colour = "#08519C", linewidth = 0.8) +
+  ggplot2::facet_wrap(~panel, ncol = 1) +
+  ggplot2::scale_x_continuous(breaks = year_breaks) +
+  ggplot2::scale_y_continuous(labels = scales::label_percent(accuracy = 1), limits = c(0, 1)) +
+  ggplot2::labs(x = NULL, y = "Share of coded story airtime") +
+  theme_paper()
+save_evidence(plot_axes, "definitions_main")
 save_evidence(plot_panel(status_like, "Share of airtime"), "definitions_status")
 
 # Numbers quoted in the text, in their own macro file because stage 04 writes macros.tex.
@@ -59,22 +79,16 @@ share_of <- function(s, n) {
   rows <- crosstab$scheme2020 == s
   sum(crosstab$airtime_share[rows & crosstab$notnews == n]) / sum(crosstab$airtime_share[rows])
 }
+public <- dplyr::filter(annual, definition == "d2_nonpolitical")
+interior <- dplyr::filter(public, year > min(year), year < max(year))
 write_macros(c(
-  altNonpoliticalYA = fmt_share(pick("d2_nonpolitical", min(span))),
-  altNonpoliticalYF = fmt_share(pick("d2_nonpolitical", max(span))),
-  altNonpoliticalChange = fmt_share(pick("d2_nonpolitical", "change")),
-  altNonpoliticalChangeSe = fmt_share(pick("d2_nonpolitical", "change", "se")),
-  altNeitherYA = fmt_share(pick("d3_soft", min(span))), altNeitherYF = fmt_share(pick("d3_soft", max(span))),
-  altNeitherChange = fmt_share(pick("d3_soft", "change")),
-  altNeitherChangeSe = fmt_share(pick("d3_soft", "change", "se")),
-  altNoSocietalYA = fmt_share(pick("d4_nosocietal", min(span))),
-  altNoSocietalYF = fmt_share(pick("d4_nosocietal", max(span))),
-  altNoSocietalChange = fmt_share(pick("d4_nosocietal", "change")),
-  altNoSocietalChangeSe = fmt_share(pick("d4_nosocietal", "change", "se")),
-  altOneAxisYA = fmt_share(pick("d3_discordant", min(span))),
-  altOneAxisYF = fmt_share(pick("d3_discordant", max(span))),
+  publicEighty = round(100 * (1 - pick("d2_nonpolitical", 1980))),
+  publicNinety = round(100 * (1 - pick("d2_nonpolitical", 1990))),
+  publicTwoThousand = round(100 * (1 - pick("d2_nonpolitical", 2000))),
+  publicTen = round(100 * (1 - pick("d2_nonpolitical", 2010))),
+  publicRank = fmt_statistic(stats::cor(public$year, public$share, method = "spearman")),
+  publicRankInterior = fmt_statistic(stats::cor(interior$year, interior$share, method = "spearman")),
   altUncodedYA = fmt_share(pick("d3_uncoded", min(span))), altUncodedYF = fmt_share(pick("d3_uncoded", max(span))),
-  altModelSoftYA = fmt_share(pick("d1_soft", min(span))), altModelSoftYF = fmt_share(pick("d1_soft", max(span))),
   altPaperCodedYA = fmt_share(pick("d1_posterior_coded", min(span))),
   altPaperCodedYF = fmt_share(pick("d1_posterior_coded", max(span))),
   altPaperCodedChange = fmt_share(pick("d1_posterior_coded", "change")),

@@ -1,4 +1,4 @@
-# Hard News: The Softening of Network Television News
+# Public Affairs on the Network Evening News
 
 Gaurav Sood and Daniel Weitzel
 
@@ -6,12 +6,10 @@ Gaurav Sood and Daniel Weitzel
 
 ## Question and motivation
 
-Network television news is among the most frequently consumed news in the
-country, but there is little data on what it covers or how that has changed.
-We ask two questions of the evening news on ABC, CBS and NBC: how much of it
-is soft news, information that is personally useful or merely entertaining
-rather than politically consequential, and how much of it is local, national
-or international.
+How much of the story airtime on ABC, CBS, and NBC went to public affairs?
+How much went to stories explaining broader social conditions or consequences?
+A story can do both. We estimate both shares year by year from abstracts in
+the Vanderbilt Television News Archive.
 
 ## Data and research design
 
@@ -29,14 +27,15 @@ network evening news; it does not identify why the shares changed.
 
 ## Key findings
 
-From 1969 to 2014, the fitted share of ABC, CBS and NBC evening-news airtime
-devoted to soft topics rose from 7.2% to 24.2%, a change of 17.0 percentage
-points (standard error 1.8). These estimates use archive-wide model codes
-corrected against the coded sample. Over the same years, the sample alone
-gives a rise of 18.9 points and the human majority labels give 13.1 points.
-The archive covers all three networks comparably over this span.
+The share devoted to public affairs declined over the years with comparable
+indexed hours for all three networks (1969–2014). The fitted share fell through
+the 1970s and 1980s, leveled off during much of the 1990s, and fell again in
+the 2000s. The share of stories describing broader social conditions or
+consequences, weighted by airtime, rose through the 1980s and fell from its
+high in the 1990s. The dots show individual years. Both panels use the same
+stories, those whose abstracts the model could code on both questions.
 
-![Fitted and annual shares of airtime by topic and geographic focus](figs/shares.png)
+![Annual shares of story airtime concerning public affairs and developing broader social consequences](figs/definitions_main.png)
 
 ## How the labels are read
 
@@ -131,4 +130,4 @@ records each choice.
 - The 1970–2014 robustness table is estimated rather than a copy of the main table, and the trend is per decade rather than per standard deviation of year.
 - The keyword topic figures and the text classifier, which the paper did not use, are gone.
 - Labels come from a measurement model over all coders, a language-model coder, and the gold answers, rather than from majority vote; the majority numbers are kept beside them.
-- Change over time is a smooth curve over the years of even archive coverage (1969–2014), read at anchor years, instead of period averages and a linear trend; the full span is in the SI.
+- The main figure shows separate estimates for every year of comparable coverage (1969–2014), with a smooth curve for each coding question. The supplement gives estimates for years with different coverage.

@@ -42,3 +42,4 @@ chew2026noisy,new,verified_other,https://arxiv.org/abs/2607.15455,arXiv July 202
 angelopoulos2026ppipp,new,verified_doi,10.1214/26-aoas2215,Annals of Applied Statistics 20(3): 2235-2252 September 2026 (Crossref)
 egami2026dsl,new,verified_other,https://naokiegami.com/paper/dsl_ss.pdf,Author-site working paper (live 2026-10-29); conditionally accepted at AJPS; no Crossref record
 notnews2026,new,verified_other,https://github.com/notnews/notnews,Software; rubric public-affairs-two-axis-v1 read from src/notnews/measurement.py at commit 3dd8211 (branch fix/measurement-training)
+gaebler2025,"Gaebler et al. (2025), No News Is Good News?",verified,https://doi.org/10.1371/journal.pone.0331607,"Figure 2 reports declining minutes of national political issue coverage per broadcast on ABC, CBS and NBC from 1969 through 2024."

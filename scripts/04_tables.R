@@ -195,11 +195,6 @@ anchor <- function(o, q, e = "airtime", m = "posterior", what = "estimate", df =
     ) |>
     dplyr::pull(what)
 }
-level <- function(o, ch, what = "estimate") {
-  channels |>
-    dplyr::filter(outcome == o, channel == ch) |>
-    dplyr::pull(what)
-}
 conf <- function(v, r, t, a) {
   confusion |>
     dplyr::filter(variable == v, rater == r, truth == t, answer == a) |>
@@ -290,17 +285,6 @@ for (code in names(anchor_code)) {
     values[[paste0(o, "Y", code, "Archive")]] <- fmt_share(anchor(o, anchor_code[[code]], m = "archive"))
   }
 }
-first <- names(anchor_code)[1]
-last <- names(anchor_code)[length(anchor_code)]
-bound <- \(o, q, sign, ...) fmt_share(anchor(o, q, ...) + sign * 1.96 * anchor(o, q, what = "se", ...))
-for (o in names(outcome_labels)) {
-  values[[paste0(o, "Y", first, "Lo")]] <- bound(o, span_table$first, -1)
-  values[[paste0(o, "Y", first, "Hi")]] <- bound(o, span_table$first, 1)
-  values[[paste0(o, "Y", last, "Lo")]] <- bound(o, span_table$last, -1)
-  values[[paste0(o, "Y", last, "Hi")]] <- bound(o, span_table$last, 1)
-  values[[paste0(o, "Change")]] <- signed(anchor(o, "change"))
-  values[[paste0(o, "ChangeSe")]] <- fmt_share(anchor(o, "change", what = "se"))
-}
 benchmark <- function(o, e) {
   est$curves |>
     dplyr::filter(
@@ -315,43 +299,11 @@ values <- c(
   internationalBenchmark = fmt_share(benchmark("international", "segment")),
   softBenchmarkAirtime = fmt_share(benchmark("soft", "airtime")),
   internationalBenchmarkAirtime = fmt_share(benchmark("international", "airtime")),
-  localChangeRecent = signed(anchor("local", paste0("change_from_", interior_anchors[3]))),
-  localChangeRecentSe = fmt_share(anchor("local", paste0("change_from_", interior_anchors[3]), what = "se")),
-  localChangeRecentArchive = signed(anchor("local", paste0("change_from_", interior_anchors[3]), m = "archive")),
-  localChangeRecentArchiveSe = fmt_share(
-    anchor("local", paste0("change_from_", interior_anchors[3]), m = "archive", what = "se")
-  ),
-  softChangeArchive = signed(anchor("soft", "change", m = "archive")),
-  softChangeArchiveSe = fmt_share(anchor("soft", "change", m = "archive", what = "se")),
-  softPerDecade = signed(anchor("soft", "per_decade")),
-  softPerDecadeSe = fmt_share(anchor("soft", "per_decade", what = "se")),
-  softCBS = signed(level("soft", "CBS")), softCBSSe = fmt_share(level("soft", "CBS", "se")),
-  softNBC = signed(level("soft", "NBC")), softNBCSe = fmt_share(level("soft", "NBC", "se"))
-)
-values <- c(
-  values,
-  softYAMajority = fmt_share(anchor("soft", span_table$first, m = "majority")),
-  softYFMajority = fmt_share(anchor("soft", span_table$last, m = "majority")),
-  softChangeMajority = signed(anchor("soft", "change", m = "majority")),
-  localYAMajority = fmt_share(anchor("local", span_table$first, m = "majority")),
-  localYFMajority = fmt_share(anchor("local", span_table$last, m = "majority")),
-  softYFdfThree = fmt_share(anchor("soft", span_table$last, df = spline_df_sensitivity[1])),
-  softYFdfSix = fmt_share(anchor("soft", span_table$last, df = spline_df_sensitivity[2])),
-  softYFLocal = fmt_share(
-    est$anchors_local$fitted[est$anchors_local$outcome == "soft" & est$anchors_local$year == span_table$last]
-  ),
   softYFSeg = fmt_share(anchor("soft", span_table$last, e = "segment")),
   softFullLast = fmt_share(anchor("soft", last_year, span_name = "full")),
   softFullLastBalanced = fmt_share(anchor("soft", last_year, span_name = "balanced")),
   localFullLast = fmt_share(anchor("local", last_year, span_name = "full")),
-  localFullLastBalanced = fmt_share(anchor("local", last_year, span_name = "balanced")),
-  softRatio = fmt_ratio(anchor("soft", span_table$last) / anchor("soft", span_table$first)),
-  softRatioArchive = fmt_ratio(
-    anchor("soft", span_table$last, m = "archive") / anchor("soft", span_table$first, m = "archive")
-  ),
-  softRatioMajority = fmt_ratio(
-    anchor("soft", span_table$last, m = "majority") / anchor("soft", span_table$first, m = "majority")
-  )
+  localFullLastBalanced = fmt_share(anchor("local", last_year, span_name = "balanced"))
 )
 write_macros(values, file.path(table_dir, "macros.tex"))
 

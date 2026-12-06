@@ -1,6 +1,6 @@
 Package: notwork
 Type: Project
-Title: Hard News: The Softening of Network Television News
+Title: Public Affairs on the Network Evening News
 Version: 0.2.0
 Authors@R: c(
     person("Gaurav", "Sood", role = c("aut", "cre"), email = "soodoku@users.noreply.github.com"),
