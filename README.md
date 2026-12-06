@@ -70,6 +70,11 @@ rebuilds the analysis and manuscript, lints the R code, and runs the tests.
 Use R 4.6. `make ci-docker` runs the checks in the project's standard Rocker
 image.
 
+The committed labels are sufficient to reproduce the estimates. Generating
+fresh model labels also requires API credentials and the October 2026
+two-axis coding rubric. The annotation environment points to the authors'
+local copy of that rubric in a sibling `notnews` checkout.
+
 ## Files and pipeline
 
 | Path | Contents |
