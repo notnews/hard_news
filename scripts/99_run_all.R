@@ -11,7 +11,7 @@ for (path in c(derived_dir, table_dir, figure_dir)) {
 }
 stages <- c(
   "01_prepare_data.R", "02_estimate.R", "03_figures.R", "04_tables.R", "05_definitions.R", "06_extension.R",
-  "07_captions.R"
+  "07_captions.R", "09_joint_coverage.R"
 )
 for (stage in stages) {
   sys.source(project_file("scripts", stage), envir = new.env(parent = globalenv()))

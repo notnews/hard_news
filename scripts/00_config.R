@@ -13,6 +13,7 @@ figure_sizes <- list(
   shares = c(width = 6.5, height = 7.5), shares_segment = c(width = 6.5, height = 7.5),
   shares_full = c(width = 6.5, height = 7.5), shares_channels = c(width = 6.5, height = 7.5),
   definitions = c(width = 6.5, height = 4.5), definitions_status = c(width = 6.5, height = 4),
+  joint_coverage = c(width = 6.5, height = 4.5),
   definitions_main = c(width = 6.5, height = 4),
   extension = c(width = 6.5, height = 5.5), extension_kinds = c(width = 6.5, height = 5.5),
   captions = c(width = 6.5, height = 5.5),

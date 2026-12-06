@@ -39,6 +39,14 @@ stories, those whose abstracts the model could code on both questions.
 
 The [local slope figure](figs/local_slopes.pdf) shows how fast each share changed when nearby years receive more weight. The three curves use Gaussian bandwidths of 3, 6, and 9 years. At the broadest scale, the estimated public-affairs slope was negative throughout.
 
+The [four annual shares](figs/joint_coverage.png) show where the shift occurred.
+Public-affairs coverage declined most among stories whose abstracts recorded
+no broader social conditions or consequences. Other subjects could still
+receive that kind of treatment. For example, a CBS cotton-market report
+explained why higher prices benefited speculators after farmers had already
+sold their crops. The paper also checks whether missing labels could reverse
+the decline and compares the abstracts with closed captions on both questions.
+
 ## How the labels are read
 
 Each sampled segment has three crowd codes, a code from a large language
