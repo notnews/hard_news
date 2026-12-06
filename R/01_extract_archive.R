@@ -254,14 +254,15 @@ pi_check <- purrr::map(c(1968L, 1995L), \(y) {
 print(pi_check)
 
 # The texts the LLM annotator reads (llm/annotate.py), with the sampled segments marked. Derived, not committed.
-frame |>
+annotation_frame <- frame |>
   dplyr::left_join(dplyr::select(matches, archive_row, sample_id), by = c("row" = "archive_row")) |>
   dplyr::select(
     archive_row = row, year, channel, special, text_kind, sample_id, weight, duration, duration_source, abstract
-  ) |>
-  readr::write_csv(file.path(derived_dir, "frame_texts.csv.gz"), na = "")
+  )
+readr::write_csv(annotation_frame, file.path(derived_dir, "frame_texts.csv.gz"), na = "")
 
 write <- \(x, name) readr::write_csv(x, file.path(out_dir, name), na = "")
+write(dplyr::select(annotation_frame, -abstract), "archive_frame.csv.gz")
 write(year_totals, "archive_year_totals.csv")
 write(channel_year, "archive_channel_year.csv")
 write(matches, "archive_matches.csv")
@@ -285,7 +286,7 @@ archive |>
   write("archive_segment_times.csv")
 extracts <- c(
   "archive_year_totals.csv", "archive_channel_year.csv", "archive_matches.csv", "archive_pi_check.csv",
-  "archive_programme_days.csv", "archive_segment_times.csv"
+  "archive_programme_days.csv", "archive_segment_times.csv", "archive_frame.csv.gz"
 )
 hashes <- vapply(extracts, \(f) digest::digest(file = file.path(out_dir, f), algo = "sha256"), character(1))
 writeLines(paste0(hashes, "  ", extracts), file.path(out_dir, "archive_extract.sha256"))

@@ -105,7 +105,7 @@ read_llm_labels <- function(dir = raw_dir) {
 }
 
 # The frame rows the LLM can label, with the durations the archive extract resolved for them.
-read_frame <- function(path = file.path(derived_dir, "frame_texts.csv.gz")) {
+read_frame <- function(path = raw_path("archive_frame.csv.gz")) {
   readr::read_csv(path, col_types = readr::cols(.default = "c"), na = c("", "NA")) |>
     dplyr::transmute(
       archive_row = as.integer(archive_row), year = as.integer(year), channel, special = special == "TRUE",
