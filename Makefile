@@ -16,6 +16,7 @@ annotate:
 
 analysis:
 	Rscript scripts/99_run_all.R
+	uv run --script scripts/08_local_slopes.py
 
 manuscript:
 	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
@@ -27,6 +28,7 @@ format:
 	Rscript -e 'styler::style_dir("R"); styler::style_dir("scripts"); styler::style_dir("tests")'
 
 lint:
+	uvx black --check scripts/*.py && uvx isort --profile black --check scripts/*.py && uvx flake8 --max-line-length=88 scripts/*.py
 	Rscript -e 'l <- unlist(lapply(c("R", "scripts", "tests"), lintr::lint_dir), recursive = FALSE); print(l); quit(status = as.integer(length(l) > 0))'
 	cd llm && uvx black --check *.py && uvx isort --check --settings-path pyproject.toml *.py && uvx flake8 *.py
 

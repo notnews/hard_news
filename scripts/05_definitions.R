@@ -45,12 +45,13 @@ axis_labels <- c(
   d2_nonpolitical = "Concerns public affairs",
   d4_nosocietal = "Explains broader social conditions or consequences"
 )
-annual <- outcomes |>
-  dplyr::filter(domain, coded, year %in% span) |>
-  dplyr::group_by(year) |>
-  dplyr::summarise(dplyr::across(dplyr::all_of(names(axis_labels)), \(x) stats::weighted.mean(1 - x, w_airtime))) |>
-  tidyr::pivot_longer(-year, names_to = "definition", values_to = "share") |>
-  dplyr::mutate(panel = axis_labels[definition])
+design <- subset(news_design(outcomes, "airtime"), coded & year %in% span)
+annual <- purrr::map(names(axis_labels), \(measure) share_by(design, measure, "year", "w_airtime")) |>
+  purrr::list_rbind() |>
+  dplyr::transmute(
+    year = as.integer(group), definition = outcome, share = 1 - estimate, se, panel = axis_labels[outcome]
+  )
+readr::write_csv(annual, file.path(derived_dir, "annual_airtime.csv"))
 positive <- curves |>
   dplyr::filter(definition %in% names(axis_labels)) |>
   dplyr::transmute(year, panel = axis_labels[definition], share = 1 - fitted, lo = 1 - upper, hi = 1 - lower)

@@ -37,6 +37,8 @@ stories, those whose abstracts the model could code on both questions.
 
 ![Annual shares of story airtime concerning public affairs and developing broader social consequences](figs/definitions_main.png)
 
+The [local slope figure](figs/local_slopes.pdf) shows how fast each share changed when nearby years receive more weight. The three curves use Gaussian bandwidths of 3, 6, and 9 years. At the broadest scale, the estimated public-affairs slope was negative throughout.
+
 ## How the labels are read
 
 Each sampled segment has three crowd codes, a code from a large language
@@ -61,7 +63,7 @@ make restore
 make check
 ```
 
-The manuscript needs XeLaTeX and latexmk. Every number in the text comes from
+The manuscript needs XeLaTeX and latexmk. The analysis uses uv to run the local-slope calculation with incline 2.0.0. Every number in the text comes from
 `tabs/macros.tex`, which `scripts/04_tables.R` writes from the analysis output.
 
 `make restore` installs the package versions in `renv.lock`. `make check`

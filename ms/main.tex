@@ -92,6 +92,15 @@ We combine the three coders' votes, the model's code, and our own gold standard 
 \section*{Results}
 Figure \ref{fig:definitions_main} shows a separate estimate for each year and a smooth curve through the story-level data. Both give more weight to stories that occupied more airtime and less weight to stories that were more likely to be sampled. Of the \nAltTotal{} sampled network stories in this span, the model could code both questions for \nAltCoded{}. Both series use these same stories. The public-affairs share generally fell through the 1970s and 1980s, changed little through much of the 1990s, and fell again through the 2000s. The annual estimates fluctuate. Later years tend to rank lower even when we drop the first and last observed years. The rank correlation between calendar year and the annual share is \publicRank{} across all years and \publicRankInterior{} with those two years omitted.
 
+How persistent was the decline? Figure \ref{fig:local_slopes} shows the estimated rate of change in each year. We fit a line to the annual shares around that year, giving nearby years more weight. We do this at three scales, using bandwidths of 3, 6, and 9 years. At the broadest scale, the estimated public-affairs slope was negative throughout. At the narrowest scale, the slope changed sign several times. The share could rise for a few years within a longer decline.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.94\linewidth]{local_slopes}
+  \caption{Local change in the annual airtime shares shown in Figure \ref{fig:definitions_main}, in percentage points per year. A slope of $-1$ means a decline of one percentage point per year at that scale. Dots mark slopes whose 95\% simultaneous band excludes zero. Each band covers all years for one measure and bandwidth.}
+  \label{fig:local_slopes}
+\end{figure}
+
 The share devoted to stories explaining broader social conditions or consequences followed a different course. It was lower in the 1970s, rose through the 1980s, and declined gradually after reaching its highest fitted values in the 1990s. Looking only at the first and last years would obscure that movement. The curves summarize gradual changes and the plotted points show the variation around them.
 
 The earlier topic list treats some crime, trial, and business stories as hard news even when their abstracts describe no public decision. Under that list, the crowd's majority votes, the measurement model, and the archive-wide codes corrected against the sample all show an increasing share of airtime for soft topics (Figure \ref{fig:shares} and Table \ref{tab:anchors_methods}). The levels differ across measures. Table \ref{tab:channels} compares the networks, and Figure \ref{fig:shares_channels} shows the uncertainty in each network's curve.
@@ -337,6 +346,8 @@ Figure \ref{fig:definitions} and Table \ref{tab:definitions} fit the same curve 
 \clearpage
 \section{Change over Time}
 \label{appendix:time}
+
+For Figure \ref{fig:local_slopes}, we use \texttt{incline} version 2.0.0\footnote{\url{https://pypi.org/project/incline/2.0.0/}} to fit a local straight line at each calendar year. With a Gaussian bandwidth of $h$ years, an observation $h$ years away receives about 61\% of the weight of the focal year. A larger bandwidth describes change over a longer span. Near the ends of the series the fit draws more heavily on observations from one side. We supply the estimated sampling variance of each year's airtime share, treating sampling errors as independent across year strata. The bands describe uncertainty in the smoothed slopes conditional on the codes. They do not account for a change over time in what the abstracts record or how the model interprets them.
 
 For the sampled stories we fit a natural cubic spline with four degrees of freedom to each outcome as a function of year, using the sample's stratification and weights, over \stableFirst--\stableLast. For reference the tables give fitted values at \anchorA, \anchorB, \anchorC, \anchorD, \anchorE{} and \anchorF. Table \ref{tab:anchors_sensitivity} reads the soft and local curves at the first and last year under three and six degrees of freedom, under a local-linear smoother with a five-year bandwidth, and over the full 1968--2019 span, both with the archive's own mix of networks and with the three networks weighted equally in every year (Figure \ref{fig:shares_full}). Over the full span the soft-news share in 2019 is \softFullLast\% with the archive's composition and \softFullLastBalanced\% with the networks weighted equally; local news is \localFullLast\% and \localFullLastBalanced\%. Figure \ref{fig:shares_channels} fits one curve per network. Table \ref{tab:periods} gives the period averages under both ways of reading the votes.
 
