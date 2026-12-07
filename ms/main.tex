@@ -1,57 +1,80 @@
-\documentclass[12pt,letterpaper]{article}
+\documentclass[11pt]{article}
 \input{preamble}
 \externaldocument[other-][nocite]{supplement}
-\doublespacing
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{PUBLIC AFFAIRS ON THE NETWORK EVENING NEWS}
-\fancyhead[R]{\thepage}
-\renewcommand{\headrulewidth}{0pt}
-\setlength{\headheight}{16pt}
-\usepackage{titlesec}
-\titleformat{\section}{\normalfont\bfseries\centering}{}{0pt}{}
-\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{}
-\captionsetup{font=normalsize,labelfont=bf,labelsep=newline,textfont=it,justification=raggedright,singlelinecheck=false}
+\title{\papertitle\thanks{Replication materials: \url{https://github.com/notnews/hard_news}.}}
+\author{\paperauthors}
+\date{}
 \begin{document}
-\begin{center}\textbf{\papertitle}\end{center}
-\section*{Abstract}
+\maketitle
+\begin{abstract}
 How did ABC, CBS, and NBC divide evening-news airtime? Three readers independently classified each of \nSampled{} Vanderbilt abstracts by topic and geographic focus. Their votes show that soft news gained airtime. A language model coded public affairs and explanations of broader social conditions or consequences separately. Among coded stories, the estimated change in the public-affairs share was \publicCodedRate{} percentage points per decade over \stableFirst--\stableLast. The decline was concentrated in public-affairs stories whose abstracts recorded no such explanation. Across all subjects, explanatory coverage rose through the 1980s and fell after its high in the 1990s.
+\end{abstract}
 
 \noindent\textit{Keywords:} television news, public affairs, content analysis, network news, Vanderbilt Television News Archive
 
-\clearpage
-\section*{Introduction}
+\section{Introduction}
 How much of the evening news did ABC, CBS, and NBC devote to elections, policy, rights, and the work of public institutions? The answer tells us how much public affairs coverage a viewer could encounter in a newscast. It leaves another question open. When public affairs occupied a smaller share of story airtime, did the networks also spend a smaller share explaining the social or economic consequences of the events they covered?
 
-Earlier work gives us reason to expect a shift in subject matter. \textcite{scott1992} found a modest increase in soft news on the national networks between 1972 and 1987. \textcite{slattery2001} found more sensational material on the evening news in 1996 than in 1968, including within public-affairs stories outside election coverage. Using the Vanderbilt Television News Archive, \textcite{gaebler2025} documented a decline in the minutes per broadcast devoted to national political issues from 1969 to 2024. These studies leave open how often a newscast explained the wider consequences of the events it covered, and whether that share followed the same course as coverage of public affairs.
+Earlier work gives us reason to expect a shift in subject matter. \citet{scott1992} found a modest increase in soft news on the national networks between 1972 and 1987. \citet{slattery2001} found more sensational material on the evening news in 1996 than in 1968, including within public-affairs stories outside election coverage. Using the Vanderbilt Television News Archive, \citet{gaebler2025} documented a decline in the minutes per broadcast devoted to national political issues from 1969 to 2024. These studies leave open how often a newscast explained the wider consequences of the events it covered, and whether that share followed the same course as coverage of public affairs.
 
-The distinction between a story's subject and its treatment matters here \parencite{reinemann2012}. In 1973, CBS reported from Americus, Georgia, that cotton farmers had sold their crop before planting. When prices rose, the gains went to speculators. The report concerned a commodity market and explained why the people who grew the cotton missed out on the price increase. Conversely, a report can identify the outcome of a vote without explaining what the decision means for anyone affected by it.
+The distinction between a story's subject and its treatment matters here \citep{reinemann2012}. In 1973, CBS reported from Americus, Georgia, that cotton farmers had sold their crop before planting. When prices rose, the gains went to speculators. The report concerned a commodity market and explained why the people who grew the cotton missed out on the price increase. Conversely, a report can identify the outcome of a vote without explaining what the decision means for anyone affected by it.
 
 We trace both shares of ABC, CBS, and NBC evening-news story airtime in each year from \stableFirst{} to \stableLast. The share devoted to public affairs declined over the long run. The share devoted to stories explaining broader conditions or consequences rose and then fell. Distinguishing the two shows that the decline was concentrated in public-affairs stories whose abstracts gave no account of those broader conditions or consequences.
 
-\section*{Data and Method}
+\section{Data and Method}
 \subsection*{Broadcasts and airtime}
-Vanderbilt has archived evening newscasts from ABC, CBS, and NBC since August 1968 \parencite{lynch1996vanderbilt,vtna_about}. Each indexed segment has a network, broadcast date, program title, duration, and description. Earlier work has used these records to study how much attention the networks gave to particular subjects \parencite{eisensee2007,jones2013}. We use the longest run of years with comparable indexed hours for all three networks, \stableFirst--\stableLast. The archive begins partway through 1968. Starting in 2015, it indexes many fewer hours for CBS and NBC. We retain consecutive years in which each network contributed between 60\% and 150\% of its own median indexed hours over 1970--2014 (Supporting Information, Figure \ref*{other-fig:vandy_channel}).
+Vanderbilt has archived evening newscasts from ABC, CBS, and NBC since August 1968 \citep{lynch1996vanderbilt,vtna_about}. We use the segment records assembled by \citet{soodlaohaprapanon2020}. Each indexed segment has a network, broadcast date, program title, duration, and description. Earlier work has used these records to study how much attention the networks gave to particular subjects \citep{eisensee2007,jones2013}. We use the longest run of years with comparable indexed hours for all three networks, \stableFirst--\stableLast. The archive begins partway through 1968. Starting in 2015, it indexes many fewer hours for CBS and NBC. We retain consecutive years in which each network contributed between 60\% and 150\% of its own median indexed hours over 1970--2014 (Supporting Information, Figure \ref*{other-fig:vandy_channel}).
 
 We drew \nPerYear{} segments per year from \yearFirst{} through \yearLast, with longer segments more likely to be selected. The original draw includes other channels and specials. The appendix describes the sampled cable programs. The main analysis uses only regular evening newscasts from ABC, CBS, and NBC. Each story contributes its duration divided by its probability of selection. This gives longer stories more weight while accounting for their greater chance of entering the sample. We recover durations from the archive's start and end times when possible and check the effect of imputing missing durations (Supplement \ref*{other-appendix:weights}). Our denominator is indexed story airtime, excluding commercials.
 
 \subsection*{What the stories covered}
-For the primary analysis, a language model read the sampled abstracts and answered two questions about each story. Did it cover a public decision, institution, policy, election, political conflict, or right? Did it explain broader social or economic conditions, or consequences extending beyond the particular people in the story? A positive answer required a supporting excerpt from the abstract. Of \nAltTotal{} eligible sampled stories, \nAltCoded{} received usable answers to both questions. We estimate each annual share on these same stories. We also calculate how far the public-affairs trend could move under any assignment of the \nAltUncoded{} missing labels.
+For the primary analysis, a language model read the sampled abstracts and applied a two-question coding scheme \citep{notnews2026}. Did it cover a public decision, institution, policy, election, political conflict, or right? Did it explain broader social or economic conditions, or consequences extending beyond the particular people in the story? A positive answer required a supporting excerpt from the abstract. Of \nAltTotal{} eligible sampled stories, \nAltCoded{} received usable answers to both questions. We estimate each annual share on these same stories. We also calculate how far the public-affairs trend could move under any assignment of the \nAltUncoded{} missing labels.
 
-A separate hand coding supplies a comparison with the older classification of news by topic. Three readers independently classified each of the \nSampled{} abstracts as hard or soft news and recorded its geographic focus. The topic scheme treats personally useful or entertaining information as soft news \parencite{zaller2003new}. In all, \nCoders{} readers contributed \nJudgments{} judgments. We checked their answers against our own on \nGoldItems{} abstracts. We report the majority votes and estimates that allow coders to differ in how often they recognize each type of story. The coding instrument, agreement rates, and measurement model appear in the supplement (Table \ref*{other-tab:reliability}).
+A separate hand coding supplies a comparison with the older classification of news by topic. Three readers independently classified each of the \nSampled{} abstracts as hard or soft news and recorded its geographic focus. The topic scheme treats personally useful or entertaining information as soft news \citep{zaller2003new}. In all, \nCoders{} readers contributed \nJudgments{} judgments. We checked their answers against our own on \nGoldItems{} abstracts. We report the majority votes and estimates that allow coders to differ in how often they recognize each type of story. The coding instrument, agreement rates, and measurement model appear in the supplement (Table \ref*{other-tab:reliability}).
 
 \subsection*{Change over time}
 We estimate shares separately for every year and fit smooth curves to the story data. To describe the persistence of change, we also fit a straight line around each year, giving nearby years more weight. We report the slopes over three time scales. The broadest uses a nine-year bandwidth. Sampling intervals account for the separate draws within years and treat the assigned codes as fixed (Supplement \ref*{other-appendix:time}).
 
-\section*{Results}
+\section{Results}
 Figure \ref{fig:definitions_main} shows a separate estimate for each year and a smooth curve through the story-level data. The fitted public-affairs share was about \publicEighty\% in 1980, \publicNinety\% in 1990, \publicTwoThousand\% in 2000, and \publicTen\% in 2010. The public-affairs share generally fell through the 1970s and 1980s, changed little through much of the 1990s, and fell again through the 2000s. The annual estimates fluctuate. Later years tend to rank lower even when we drop the first and last observed years. The rank correlation between calendar year and the annual share is \publicRank{} across all years and \publicRankInterior{} with those two years omitted.
 
-How persistent was the decline? Figure \ref{fig:local_slopes} shows the estimated rate of change in each year. We fit a line to the annual shares around that year, giving nearby years more weight. We do this at three scales, using bandwidths of 3, 6, and 9 years. At the broadest scale, the estimated public-affairs slope was negative throughout. At the narrowest scale, the slope changed sign several times. The share could rise for a few years within a longer decline.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{definitions_main}
+  \caption{Public affairs and broader social conditions or consequences as shares of ABC, CBS, and NBC evening-news story airtime, \stableFirst--\stableLast. Points are separately estimated annual shares among stories with codes on both questions. Lines are design-weighted smooth estimates with pointwise 95\% intervals conditional on the codes. A story can count in both panels.}
+  \label{fig:definitions_main}
+\end{figure}
 
 The share devoted to stories explaining broader social conditions or consequences followed a different course. It was lower in the 1970s, rose through the 1980s, and declined gradually after reaching its highest fitted values in the 1990s. Looking only at the first and last years would obscure that movement. The curves summarize gradual changes and the plotted points show the variation around them.
 
-Which stories account for the shift? Figure \ref{fig:joint_coverage} separates public affairs from other subjects and shows how much airtime in each group went to stories whose abstracts explained social context. The largest decline was in public-affairs stories for which the abstract recorded no broader social conditions or consequences. That share fell by \publicOnlyDecline{} percentage points per decade on average. The share devoted to public-affairs stories explaining social context rose and fell, with little overall linear trend. Among stories on other subjects, airtime rose in both groups. The larger gain was in stories whose abstracts recorded no broader social conditions or consequences. Table \ref{tab:joint_trends} summarizes the annual series. The shifts describe changes in the mix of coverage across all three networks.
+\Needspace{.70\textheight}
+How persistent was the decline? Figure \ref{fig:local_slopes} shows the estimated rate of change in each year. We fit a line to the annual shares around that year, giving nearby years more weight. We do this at three scales, using bandwidths of 3, 6, and 9 years. At the broadest scale, the estimated public-affairs slope was negative throughout. At the narrowest scale, the slope changed sign several times. The share could rise for a few years within a longer decline.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.94\linewidth]{local_slopes}
+  \caption{Local change in the annual airtime shares shown in Figure \ref{fig:definitions_main}, in percentage points per year. A slope of $-1$ means a decline of one percentage point per year at that scale. Dots mark slopes whose 95\% simultaneous band excludes zero. Each band covers all years for one measure and bandwidth.}
+  \label{fig:local_slopes}
+\end{figure}
+
+\Needspace{.70\textheight}
+Which stories account for the shift? Figure \ref{fig:joint_coverage} separates public affairs from other subjects and shows how much airtime in each group went to stories whose abstracts explained social context. The largest decline was in public-affairs stories for which the abstract recorded no broader social conditions or consequences. That share fell by \publicOnlyDecline{} percentage points per decade on average. The share devoted to public-affairs stories explaining social context rose and fell, with little overall linear trend. Among stories on other subjects, airtime rose in both groups. The larger gain was in stories whose abstracts recorded no broader social conditions or consequences.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{joint_coverage}
+  \caption{Annual shares of coded evening-news story airtime. Columns distinguish coverage of public affairs from coverage of other subjects. In the top row the abstract explains broader social conditions or consequences. In the bottom row the abstract records no such explanation. The four shares sum to 100\% in each year.}
+  \label{fig:joint_coverage}
+\end{figure}
+
+Table \ref{tab:joint_trends} summarizes the annual series. The shifts describe changes in the mix of coverage across all three networks.
+
+\begin{table}[H]
+  \centering\TableStyle
+  \caption{Average linear change in each airtime share, in percentage points per decade. Every year receives equal weight. Lower and upper limits give 95\% sampling intervals conditional on the codes.}
+  \label{tab:joint_trends}
+  \input{../tabs/joint_trends.tex}
+\end{table}
 
 Could the \nAltUncoded{} uncoded abstracts reverse the public-affairs decline? We assigned those abstracts to public affairs or other subjects in whichever combination made the decline smallest. Even then, the average slope was \missingUpper{} percentage points per decade. At the nine-year bandwidth the estimated slope stayed negative in every year under the assignment most favorable to an increase in that year (Supporting Information \ref*{other-appendix:time}).
 
@@ -64,13 +87,14 @@ After \stableLast, the coverage and the available labels change. Supporting Info
 
 Our numbers differ from those obtained by \citet{curran2009media} and \citet{iyengar2010crossnational}, whose content analysis of four weeks of ABC and NBC evening news in March--April 2007 found 36\% of stories soft and 22\% international. Our curves give \softBenchmark\% of stories soft in \benchmarkYear{} and \internationalBenchmark\% international (\softBenchmarkAirtime\% and \internationalBenchmarkAirtime\% of airtime).
 
-\section*{Discussion}
+\section{Discussion}
 Over the years when Vanderbilt indexed comparable hours for all three networks, public affairs occupied a smaller share of evening-news story airtime in later years than in earlier ones. Coverage of broader social conditions or consequences rose and then fell. These patterns distinguish a shift in what the networks covered from a change in how often their stories explained who was affected and why.
 
 Vanderbilt's abstracts are a practical record of the subjects the networks covered. In a comparison of ABC's Gulf War broadcasts with their abstracts, \citet{edy2005} found that the abstracts captured the main topics but underrepresented some emerging ones. An abstract can also identify a topic while omitting a reporter's explanation. In our five years of overlap with closed captions, the two sources yield closer estimates for public affairs than for social context (Table \ref{tab:source_axes}). The comparison uses different samples and the same language model. A further check would have independent readers apply both questions to the same stories, using the abstract and the broadcast separately, without seeing the model's answers. Sampling those pairs across the decades would let us examine whether the difference between sources changed over time.
 
 \clearpage
-\printbibliography
+\bibliographystyle{abbrvnat}
+\bibliography{references}
 
 \clearpage
 \section*{Appendix}
@@ -87,7 +111,6 @@ We applied the same two coding questions to closed captions sampled at moments o
   \adjustbox{max width=\linewidth}{\input{../tabs/sources_overlap.tex}}
 \end{table}
 
-
 \subsection*{Cable Programs in the Sample}
 \phantomsection\label{appendix:cable}
 
@@ -99,37 +122,7 @@ Vanderbilt recorded selected evening programs from CNN and Fox News. The shows V
   \label{tab:cable_coverage}
   \adjustbox{max width=\linewidth}{\input{../tabs/cable_coverage.tex}}
 \end{table}
-\renewcommand{\thetable}{\arabic{table}}\renewcommand{\theHtable}{\arabic{table}}\setcounter{table}{0}
 
-\clearpage
-\begin{table}[H]
-  \centering\TableStyle
-  \caption{Average linear change in each airtime share, in percentage points per decade. Every year receives equal weight. Lower and upper limits give 95\% sampling intervals conditional on the codes.}
-  \label{tab:joint_trends}
-  \input{../tabs/joint_trends.tex}
-\end{table}
 
-\clearpage
-\begin{figure}[H]
-  \centering
-  \caption{Public affairs and broader social conditions or consequences as shares of ABC, CBS, and NBC evening-news story airtime, \stableFirst--\stableLast. Points are separately estimated annual shares among stories with codes on both questions. Lines are design-weighted smooth estimates with pointwise 95\% intervals conditional on the codes. A story can count in both panels.}
-  \label{fig:definitions_main}
-  \includegraphics[width=.95\linewidth]{definitions_main}
-\end{figure}
 
-\clearpage
-\begin{figure}[H]
-  \centering
-  \caption{Local change in the annual airtime shares shown in Figure \ref{fig:definitions_main}, in percentage points per year. A slope of $-1$ means a decline of one percentage point per year at that scale. Dots mark slopes whose 95\% simultaneous band excludes zero. Each band covers all years for one measure and bandwidth.}
-  \label{fig:local_slopes}
-  \includegraphics[width=.94\linewidth]{local_slopes}
-\end{figure}
-
-\clearpage
-\begin{figure}[H]
-  \centering
-  \caption{Annual shares of coded evening-news story airtime. Columns distinguish coverage of public affairs from coverage of other subjects. In the top row the abstract explains broader social conditions or consequences. In the bottom row the abstract records no such explanation. The four shares sum to 100\% in each year.}
-  \label{fig:joint_coverage}
-  \includegraphics[width=.95\linewidth]{joint_coverage}
-\end{figure}
 \end{document}

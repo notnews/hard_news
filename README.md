@@ -71,11 +71,7 @@ make restore
 make check
 ```
 
-The manuscript uses XeLaTeX, latexmk, and Biber with the biblatex-apa style.
-Run `make manuscript` to build the anonymous article, the [separate title page](ms/title-page.pdf),
-and the extended supporting information for the replication repository. The article includes
-its own appendix on cable coverage and the caption comparison. It follows the
-[Journal of Broadcasting & Electronic Media submission guidelines](https://beaweb.org/jobem-submission-guidelines/).
+Run `make manuscript` to build the paper and its supporting information with XeLaTeX, BibTeX, and latexmk. The article appendix covers the cable programs and the caption comparison.
 
 The analysis uses uv to run the local-slope calculation with incline 2.0.0.
 The R scripts generate the numerical macros and tables in `tabs/`.
@@ -104,7 +100,7 @@ local copy of that rubric in a sibling `notnews` checkout.
 | `data/derived/` | Generated intermediate data; ignored by Git |
 | `tabs/` | Generated LaTeX tables, `macros.tex` and `style.tex` |
 | `figs/` | Generated figures as PDF and PNG |
-| `ms/` | Blinded manuscript, supporting information, separate title page, and LaTeX sources |
+| `ms/` | Manuscript, supporting information, and their LaTeX sources |
 | `tests/testthat/` | Unit tests of the coding, duration and reliability rules against hand-worked and textbook examples; reproductions of the earlier draft's counts; design and privacy checks |
 
 ### Execution stages

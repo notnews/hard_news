@@ -20,7 +20,7 @@ analysis:
 
 manuscript: export PATH := $(if $(wildcard /Library/TeX/texbin/latexmk),/Library/TeX/texbin:)$(PATH)
 manuscript:
-	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex supplement.tex title-page.tex
+	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex supplement.tex
 	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex supplement.tex
 	@! grep -E 'There were undefined references|There were undefined citations|multiply defined' ms/main.log ms/supplement.log
 
@@ -44,7 +44,7 @@ ci-docker:
 	docker run --rm -v "$(CURDIR):/project" -w /project \
 		-v r_renv_cache:/root/.cache/R/renv \
 		-e RENV_CONFIG_REPOS_OVERRIDE=https://packagemanager.posit.co/cran/latest \
-		rocker/verse:4.6.0 bash -c "tlmgr install biber biblatex-apa csquotes babel-english titlesec fancyhdr latexmk fontspec booktabs siunitx float caption natbib xurl setspace adjustbox && make restore check"
+		rocker/verse:4.6.0 bash -c "tlmgr install tex-gyre tex-gyre-math unicode-math microtype needspace babel-english latexmk fontspec booktabs siunitx float caption natbib xurl setspace adjustbox && make restore check"
 
 clean:
-	cd ms && latexmk -C main.tex supplement.tex title-page.tex
+	cd ms && latexmk -C main.tex supplement.tex
