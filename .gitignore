@@ -20,3 +20,8 @@ __pycache__/
 llm/pilot_notnews.csv
 llm/pilot_2020_2025.csv
 llm/pilot_captions.csv
+
+ms/*.bcf
+ms/*.run.xml
+ms/*.toc
+ms/*-blx.bib

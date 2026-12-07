@@ -191,7 +191,8 @@ test_that("every generated macro is used in the manuscript and none is defined t
   defined <- stringr::str_match(macros, "\\\\newcommand\\{\\\\([A-Za-z]+)\\}")[, 2]
   defined <- defined[!is.na(defined)]
   expect_equal(anyDuplicated(defined), 0L)
-  tex <- paste(readLines(file.path(project_root, "ms", "main.tex")), collapse = "\n")
+  parts <- file.path(project_root, "ms", c("main.tex", "supplement.tex"))
+  tex <- paste(unlist(lapply(parts, readLines)), collapse = "\n")
   unused <- defined[!stringr::str_detect(tex, paste0("\\\\", defined, "(?![A-Za-z])"))]
   # Fitted values at every anchor year are generated for all four outcomes so that the prose can quote any of
   # them; the ones the text does not use are in the anchor tables.

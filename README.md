@@ -2,7 +2,7 @@
 
 Gaurav Sood and Daniel Weitzel
 
-[Paper](ms/main.pdf) · [Data](data/README.md)
+[Paper](ms/main.pdf) · [Supporting information](ms/supplement.pdf) · [Data](data/README.md)
 
 ## Question and motivation
 
@@ -71,8 +71,14 @@ make restore
 make check
 ```
 
-The manuscript needs XeLaTeX and latexmk. The analysis uses uv to run the local-slope calculation with incline 2.0.0. Every number in the text comes from
-`tabs/macros.tex`, which `scripts/04_tables.R` writes from the analysis output.
+The manuscript uses XeLaTeX, latexmk, and Biber with the biblatex-apa style.
+Run `make manuscript` to build the anonymous article, the [separate title page](ms/title-page.pdf),
+and the extended supporting information for the replication repository. The article includes
+its own appendix on cable coverage and the caption comparison. It follows the
+[Journal of Broadcasting & Electronic Media submission guidelines](https://beaweb.org/jobem-submission-guidelines/).
+
+The analysis uses uv to run the local-slope calculation with incline 2.0.0.
+The R scripts generate the numerical macros and tables in `tabs/`.
 
 `make restore` installs the package versions in `renv.lock`. `make check`
 rebuilds the analysis and manuscript, lints the R code, and runs the tests.
@@ -98,7 +104,7 @@ local copy of that rubric in a sibling `notnews` checkout.
 | `data/derived/` | Generated intermediate data; ignored by Git |
 | `tabs/` | Generated LaTeX tables, `macros.tex` and `style.tex` |
 | `figs/` | Generated figures as PDF and PNG |
-| `ms/` | `main.tex`, `references.bib`, and the compiled `main.pdf` |
+| `ms/` | Blinded manuscript, supporting information, separate title page, and LaTeX sources |
 | `tests/testthat/` | Unit tests of the coding, duration and reliability rules against hand-worked and textbook examples; reproductions of the earlier draft's counts; design and privacy checks |
 
 ### Execution stages

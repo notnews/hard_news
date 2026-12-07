@@ -17,7 +17,7 @@ jobs:
       - name: Install document tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y latexmk texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-science lmodern \
+          sudo apt-get install -y biber texlive-bibtex-extra latexmk texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-science lmodern \
             libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libtiff-dev libjpeg-dev
       - uses: r-lib/actions/setup-renv@v2
       - uses: astral-sh/setup-uv@v10.4.2
@@ -25,4 +25,7 @@ jobs:
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: manuscript
-          path: ms/main.pdf
+          path: |
+            ms/main.pdf
+            ms/supplement.pdf
+            ms/title-page.pdf
