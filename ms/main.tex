@@ -47,7 +47,7 @@ Earlier studies documented changes in the topics covered on the evening news \ci
 \end{figure}
 
 \section*{Data and Measurement}
-The Vanderbilt Television News Archive (VTNA) has collected recordings of daily news broadcasts from \emph{ABC}, \emph{CBS} and \emph{NBC} since August 1968 \citep{lynch1996vanderbilt, vtna_about}. A few news shows from \emph{CNN} and \emph{Fox News} are available starting 1992 and 2004, respectively. In total, the archive has over 1M broadcast abstracts from US network channels between 1968 and 2019, of which \nArchiveSegments{} carry a description of the segment \citep{soodlaohaprapanon2020}. For each segment of a news broadcast, the data includes information on the channel, broadcast date, duration, program title, and an abstract of the content of the segment (see Figure \ref{fig:vandy_abstract}). The abstracts track the topics of the newscasts well, though they underrepresent emerging topics \citep{althaus2002, edy2005}, and they have served as data for studies of coverage across decades \citep{eisensee2007, jones2013}.
+The Vanderbilt Television News Archive (VTNA) has collected recordings of daily news broadcasts from \emph{ABC}, \emph{CBS} and \emph{NBC} since August 1968 \citep{lynch1996vanderbilt, vtna_about}. In total, the archive has over 1M broadcast abstracts from US network channels between 1968 and 2019, of which \nArchiveSegments{} carry a description of the segment \citep{soodlaohaprapanon2020}. For each segment of a news broadcast, the data includes information on the channel, broadcast date, duration, program title, and an abstract of the content of the segment (see Figure \ref{fig:vandy_abstract}). The abstracts track the topics of the newscasts well, though they underrepresent emerging topics \citep{althaus2002, edy2005}, and they have served as data for studies of coverage across decades \citep{eisensee2007, jones2013}.
 
 \begin{figure}[htbp]
   \centering
@@ -58,12 +58,12 @@ The Vanderbilt Television News Archive (VTNA) has collected recordings of daily 
 
 We study regular ABC, CBS, and NBC evening newscasts. Archive coverage sets the span of the main analysis. The archive begins partway through 1968. From 2015 it indexes far fewer hours for CBS and NBC. Figure \ref{fig:vandy_channel} shows the available hours for each network. We use the longest run of consecutive \nStableYears{} years (\stableFirst--\stableLast) in which each network's indexed hours fall between 0.6 and 1.5 times its own 1970--2014 median. Appendix \ref{appendix:extension} shows what can be estimated outside that span.
 
-From this data, we randomly sampled \nPerYear{} stories from each year between \yearFirst{} and \yearLast, without replacement, from every segment in the archive that carries an abstract (all programs for 1968--1977, regular programs from 1978 on, on every channel). Each draw was proportional to the segment's duration so that we have a random sample of content broadcasted in time. The sampled abstracts for 1968 to 1977 include news specials, which we exclude. In all, we sampled \nSampled{} stories. The three network news channels make up \nNetwork{} broadcast abstracts in the sample (ABC--\nABC, CBS--\nCBS, and NBC--\nNBC). (The remaining abstracts were from news shows on other channels, such as CNN and Fox News, and \nSpecialNetwork{} network specials.)
+From this data, we randomly sampled \nPerYear{} stories from each year between \yearFirst{} and \yearLast, without replacement, from every segment in the archive that carries an abstract (all programs for 1968--1977, regular programs from 1978 on, on every channel). Each draw was proportional to the segment's duration so that we have a random sample of content broadcasted in time. The sampled abstracts for 1968 to 1977 include news specials, which we exclude. In all, we sampled \nSampled{} stories. The three network news channels make up \nNetwork{} broadcast abstracts in the sample (ABC--\nABC, CBS--\nCBS, and NBC--\nNBC). The draw also included cable programs, among them CNN and Fox News, and \nSpecialNetwork{} specials from ABC, CBS, and NBC. The main estimates use airtime from regular ABC, CBS, and NBC newscasts. Appendix \ref{appendix:cable} describes the sampled cable programs.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=.95\linewidth]{archive}
-  \caption{Indexed hours of evening news by network (top) and number of sampled segments (bottom). The shaded area covers \stableFirst--\stableLast, the years in which every network's indexed airtime is within 0.6 to 1.5 times its own 1970--2014 median, to which the paper's curves are fitted.}
+  \caption{Regular ABC, CBS, and NBC evening newscasts. The top panel shows hours indexed by Vanderbilt each year. The bottom panel shows how many of the \nPerYear{} segments drawn each year came from each of these newscasts. The shaded area covers \stableFirst--\stableLast, the years in which every network's indexed airtime is within 0.6 to 1.5 times its own 1970--2014 median, to which the paper's curves are fitted.}
   \label{fig:vandy_channel}
 \end{figure}
 
@@ -300,6 +300,18 @@ Table \ref{tab:durations} and Figure \ref{fig:durations} show how the archive's 
   \caption{The archive's duration field, which set the sampling weight, against the duration the analysis uses, for every sampled segment. Points on the diagonal are consistent; the column near 86,000 seconds is the midnight wrap.}
   \label{fig:durations}
 \end{figure}
+
+\subsection{Cable Programs in the Sample}
+\label{appendix:cable}
+
+Vanderbilt recorded selected evening programs from CNN and Fox News. The shows Vanderbilt recorded changed over time.\footnote{Vanderbilt lists the shows and recording dates in its \href{https://researchguides.library.vanderbilt.edu/tvnews/collection-details}{collection guide}. Its \href{https://researchguides.library.vanderbilt.edu/tvnews/home}{archive guide} explains the limits on story-level indexing for Fox News.} The CNN sample includes stories from 1992 and every year from 1995 through 2019. Of the 102 Fox News segments drawn, 99 come from 2004 through 2007. The sole segment drawn in 2008 is a catalog entry for a complete show. It gives no account of a story. Two more segments were drawn in 2009. Table \ref{tab:cable_coverage} summarizes what those programs covered. A comparison between the rows also reflects differences in the shows and years represented.
+
+\begin{table}[H]
+  \centering\TableStyle
+  \caption{Coverage in the sampled cable programs. Each share is a percentage of estimated story airtime among segments with codes on both questions, pooled across the years represented on that channel. We use the same model codes and weights as in the main estimates. Parentheses give 95\% sampling intervals conditional on the codes.}
+  \label{tab:cable_coverage}
+  \adjustbox{max width=\linewidth}{\input{../tabs/cable_coverage.tex}}
+\end{table}
 
 \clearpage
 \section{Coding by a Language Model}

@@ -110,3 +110,25 @@ definitions$anchors |>
   ) |>
   dplyr::select(column, term, estimate, se) |>
   write_estimates(file.path(table_dir, "definitions_anchors.tex"))
+
+# Cable estimates describe only the archived programs. Keep the original year-stratified draw for their uncertainty.
+cable_channels <- c("CNN", "FNC")
+all_channels <- survey::svydesign(ids = ~1, strata = ~year, weights = ~w_airtime, data = outcomes)
+cable <- subset(all_channels, !special & channel %in% cable_channels)
+coded_cable <- subset(cable, coded)
+cable_shares <- purrr::map(c("political_relevance", "societal_focus"), \(o) {
+  share_by(coded_cable, o, "channel", "w_airtime")
+}) |>
+  purrr::list_rbind() |>
+  dplyr::mutate(interval = paste0(fmt_share(estimate), " (", fmt_share(lower), "--", fmt_share(upper), ")")) |>
+  dplyr::select(channel = group, outcome, interval) |>
+  tidyr::pivot_wider(names_from = outcome, values_from = interval)
+cable$variables |>
+  dplyr::summarise(years = paste(min(year), max(year), sep = "--"), sampled = dplyr::n(),
+                   coded = sum(coded), .by = channel) |>
+  dplyr::inner_join(cable_shares, by = "channel", relationship = "one-to-one") |>
+  dplyr::arrange(channel) |>
+  dplyr::mutate(channel = dplyr::recode(channel, FNC = "Fox News")) |>
+  write_data_table(file.path(table_dir, "cable_coverage.tex"),
+                   c("Channel", "First--last draw", "Sampled", "Coded", "Public affairs", "Explains social context"),
+                   "llrrrr")

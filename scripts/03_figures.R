@@ -111,12 +111,12 @@ archive <- dplyr::bind_rows(
   est$archive_channel_year |> dplyr::transmute(year, channel, value = hours, where = "Archive: hours indexed"),
   est$sample_channel_year |> dplyr::transmute(year, channel, value = n_segments, where = "Sample: segments")
 ) |>
-  dplyr::filter(channel %in% c(networks, "CNN", "FNC")) |>
+  dplyr::filter(channel %in% networks) |>
   dplyr::mutate(where = factor(where, levels = c("Archive: hours indexed", "Sample: segments")))
 plot_archive <- ggplot2::ggplot(archive, ggplot2::aes(year, value, colour = channel)) +
   span_shading +
   ggplot2::geom_line(linewidth = 0.5) +
-  ggplot2::scale_colour_manual(values = c(channel_colours, CNN = "#C7641E", FNC = "#6A3D9A"), name = NULL) +
+  ggplot2::scale_colour_manual(values = channel_colours, name = NULL) +
   ggplot2::scale_x_continuous(breaks = year_breaks) +
   ggplot2::scale_y_continuous(labels = scales::label_comma()) +
   ggplot2::facet_wrap(~where, ncol = 1, scales = "free_y") +
