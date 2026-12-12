@@ -1,0 +1,439 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\externaldocument[other-][nocite]{main}
+\setstretch{1.15}
+\begin{document}
+\begin{center}\Large\textbf{Supporting Information}\\[.4em]\large\papertitle\end{center}
+\appendix
+\renewcommand{\thesection}{SI \arabic{section}}
+\renewcommand\thetable{\thesection.\arabic{table}}
+\renewcommand\thefigure{\thesection.\arabic{figure}}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+
+\section{Supporting Information}
+
+\subsection{Coding Scheme}
+\label{appendix:coding_scheme}
+
+You will see snippets of stories from American television news. We would like to classify these snippets on the following two dimensions:
+
+\begin{itemize}
+
+    \item    Soft or Hard News:
+        \begin{itemize}
+            \item Soft News: News about topics like:
+            \begin{itemize}
+                \item Sports
+                \item Weather (but not climate, e.g., global warming is excluded)
+                \item Entertainment celebrities
+                \item Travel
+                \item Style/Fashion
+                \item Cooking
+                \item Arts or Literature
+                \item Personal Tech.: New Apple products, etc.
+                \item Personal health: How to sleep better, etc.
+            \end{itemize}
+
+            \item Hard News: News that is politically consequential. News that tells us the state of the world, e.g., unemployment, crime, poll results, etc. or news that talks about policies being debated, e.g., healthcare bill, abortion bill, Medicare, Medicaid, etc. Among others, it includes the following areas:
+            \begin{itemize}
+                \item Politicians, Parties, Elections, and Polling: Poll results, candidate profiles, election results, etc.
+                \item Economy: Taxes, Inflation, Unemployment, Trade, GDP, etc.
+                \item Education: Educational policies, schools, universities, students, educational budgets, etc.
+                \item Environment: Environmental policies and protection, global warming, plastics, pollution, etc.
+                \item Justice System, Law and Order, Crime: Crime rates, incarceration, news of specific crime, etc.
+                \item Terrorism, War, Conflict, Military
+                \item Immigration/Asylum
+                \item Morality, Family Values, Religion: Abortion, homosexuality, etc.
+                \item Public Health: New drug discoveries, food recalls, vaccines, etc.
+                \item Social Welfare: Medicare, Medicaid, Public Housing, Anti-poverty
+                \item Health Insurance
+                \item Other Policy Areas: Agriculture and Rural Affairs, Child Care, and Family Policies
+            \end{itemize}
+        \item Clarifying Differences Between \textbf{Hard} and \textbf{Soft News}:
+            \begin{itemize}
+                \item \textbf{Hard News}: News that is politically consequential, e.g., news about the state of the world, e.g., unemployment numbers, crime, terrorist attack, poll results, etc., news about policies being debated, e.g., healthcare, abortion, immigration, civil rights, Medicare, etc.
+                \item  \textbf{Soft News}: News about personal technology, e.g., new iPhone, etc., cooking, sports, style, fashion, music, arts, literature, etc.
+            \end{itemize}
+
+            \begin{itemize}
+                \item    Technology
+                    \begin{itemize}
+                        \item News about personal tech. like latest Apple products are \textbf{Soft News}
+                        \item News about new technologies like advancement in semiconductors, energy, space exploration is \textbf{Hard News}.
+                    \end{itemize}
+                \item Weather
+                    \begin{itemize}
+                        \item News about how the weather will be, etc., is \textbf{Soft News}
+                        \item News about climate change, global warming, flooding, etc. is \textbf{Hard News}
+                    \end{itemize}
+
+                \item    Health:
+                    \begin{itemize}
+                        \item News about personal well being like tips for sleeping and eating better is \textbf{Soft News}
+                        \item News about new nutrition guidelines, drug discoveries, food recalls, etc. is \textbf{Hard News}
+                    \end{itemize}
+            \end{itemize}
+        \end{itemize}
+    \item Geography:
+        \begin{itemize}
+            \item Local — deals with a village, city, town, or state.
+            \item National — deals with more than one state or the country as a whole
+            \item International — deals with international issues.
+        \end{itemize}
+\end{itemize}
+
+\clearpage
+\subsection{Screenshots of the Coding Scheme, Examples, Instructions, and Sample Question With Instrument}
+\label{appendix:screenshots}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{coding_scheme.png}
+  \caption{Coding Scheme}
+  \label{fig:coding_scheme}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{clarifying_diff.png}
+  \caption{Clarifying Differences Between Hard and Soft News}
+  \label{fig:clarifying_diff}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{examples.png}
+  \caption{Examples}
+  \label{fig:examples}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{instructions.png}
+    \caption{Instructions}
+    \label{fig:instructions}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{sample_question.png}
+  \caption{Sample Question}
+  \label{fig:test}
+\end{figure}
+
+\clearpage
+\section{Sampling Weights}
+\label{appendix:weights}
+
+The Vanderbilt Television News Archive (VTNA) has collected recordings of daily news broadcasts from \emph{ABC}, \emph{CBS} and \emph{NBC} since August 1968 \citep{lynch1996vanderbilt, vtna_about}. In total, the archive has over 1M broadcast abstracts from US network channels between 1968 and 2019, of which \nArchiveSegments{} carry a description of the segment. For each segment of a news broadcast, the data includes information on the channel, broadcast date, duration, program title, and an abstract of the content of the segment (see Figure \ref{fig:vandy_abstract}). The abstracts track the topics of the newscasts well, though they underrepresent emerging topics \citep{althaus2002, edy2005}, and they have served as data for studies of coverage across decades \citep{eisensee2007, jones2013}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.8\linewidth]{vtna_abstract.png}
+  \caption{Example of VTNA broadcast segment abstract. CBS Evening News segment from Feb 01, 2001}
+  \label{fig:vandy_abstract}
+\end{figure}
+
+We study regular ABC, CBS, and NBC evening newscasts. Archive coverage sets the span of the main analysis. The archive begins partway through 1968. From 2015 it indexes far fewer hours for CBS and NBC. Figure \ref{fig:vandy_channel} shows the available hours for each network. We use the longest run of consecutive \nStableYears{} years (\stableFirst--\stableLast) in which each network's indexed hours fall between 0.6 and 1.5 times its own 1970--2014 median. Appendix \ref{appendix:extension} shows what can be estimated outside that span.
+
+From this data, we randomly sampled \nPerYear{} stories from each year between \yearFirst{} and \yearLast, without replacement, from every segment in the archive that carries an abstract (all programs for 1968--1977, regular programs from 1978 on, on every channel). Each draw was proportional to the segment's duration so that we have a random sample of content broadcasted in time. The sampled abstracts for 1968 to 1977 include news specials, which we exclude. In all, we sampled \nSampled{} stories. The three network news channels make up \nNetwork{} broadcast abstracts in the sample (ABC--\nABC, CBS--\nCBS, and NBC--\nNBC). The draw also included cable programs, among them CNN and Fox News, and \nSpecialNetwork{} specials from ABC, CBS, and NBC. The main estimates use airtime from regular ABC, CBS, and NBC newscasts. The article appendix describes the sampled cable programs.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.95\linewidth]{archive}
+  \caption{Regular ABC, CBS, and NBC evening newscasts. The top panel shows hours indexed by Vanderbilt each year. The bottom panel shows how many of the \nPerYear{} segments drawn each year came from each of these newscasts. The shaded area covers \stableFirst--\stableLast, the years in which every network's indexed airtime is within 0.6 to 1.5 times its own 1970--2014 median, to which the paper's curves are fitted.}
+  \label{fig:vandy_channel}
+\end{figure}
+
+The duration we weighted by is the archive's duration field. For \nFieldCorrupt{} of the sampled segments that field is not a possible length for a segment. For \nWrapped{} of them the printed end clock precedes the start clock and the field is the difference wrapped past midnight; for \nOffset{} more the field exceeds the printed range by exactly 23 hours and 6 minutes, the same wrap applied to clocks 54 minutes off the printed ones; \nOtherRange{} others have a printed range of several hours, of zero length, or 54 minutes from the field. Such segments were almost certain to be drawn. We therefore treat the sample as what it is, a draw with known unequal probabilities, and weight every estimate by the inverse of the segment's probability of selection, computed from the full archive and the weights the sampler used (see Table \ref{tab:durations} and \ref{appendix:weights}). In all, \nPiOverHalf{} sampled segments had a selection probability above one half. Where the archive's duration field is unusable we take the duration from the printed clocks (\nPrintedRange{} segments) or, when those are inconsistent, the median duration of segments from the same channel, year and program type (\nImputed{} segments). Because the unusable field is large, those segments were drawn with probability near one and carry little weight: leaving them out changes no period share of airtime by more than \imputedMaxShift{} points. Our main estimates are shares of airtime; shares of segments are in \ref{appendix:segments}.
+
+The sampler drew \nPerYear{} segments per year without replacement, each draw proportional to the archive's duration field among the segments not yet drawn, from a frame of \nFrameMin{} to \nFrameMax{} segments per year (all programs for 1968--77, regular programs from 1978 on, on every channel). For such successive sampling the probability that a segment with weight $w$ is drawn is approximately $1 - \exp(-\theta w)$, with $\theta$ chosen so that the probabilities sum to \nPerYear{} \citep{rosen1997a}; a simulation of the sampler reproduces these probabilities to within \piMaxGap{} percentage points in every weight band. The inverse probabilities recover the frame size within each year to a factor of \htRatioMin{} to \htRatioMax. Estimates and standard errors treat the sample as stratified by year and use the \texttt{survey} package \citep{lumley2004, lumley2026survey}.
+
+Table \ref{tab:durations} and Figure \ref{fig:durations} show how the archive's duration field relates to the printed clock range for the sampled segments, and which duration the analysis uses. In the figure every sampled segment is a point, the archive's field on the horizontal axis and the duration the analysis uses on the vertical, both on logarithmic scales; segments on the diagonal are the ordinary case. The column near 86,000 seconds is the midnight wrap: the field says a day, the printed clocks or the imputation say a few minutes. Those segments stay in the analysis; because each was almost certain to be drawn, its inverse-probability weight is about one segment against about a hundred for an ordinary one, and together they carry \wrappedWeightShare\% of the airtime weight, so leaving them out does not move any estimate. A share of \shareWeightOverHour\% of the sampled segments carried a weight above an hour; the median duration used is \medianDurationMinutes{} minutes. The smallest effective sample size in any year is \essAirtimeMin{} segments for shares of airtime and \essSegmentMin{} for shares of segments; the network domain holds \nDomainYearMin{} to \nDomainYearMax{} sampled segments per year.
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{The archive's duration field, which set the sampling weights, against the printed clock range}
+\label{tab:durations}
+\adjustbox{max width=\linewidth}{\input{../tabs/durations.tex}}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{durations}
+  \caption{The archive's duration field, which set the sampling weight, against the duration the analysis uses, for every sampled segment. Points on the diagonal are consistent; the column near 86,000 seconds is the midnight wrap.}
+  \label{fig:durations}
+\end{figure}
+
+The article appendix describes the CNN and Fox News observations from the same draw.
+
+\clearpage
+\section{Coding by a Language Model}
+\label{appendix:llm}
+
+The model received the coding scheme of \ref{appendix:coding_scheme} and thirty abstracts per request, and returned a type of news and a geographic focus for each, with the option of leaving either blank. For the \nSampled{} sampled abstracts it also returned a verbatim excerpt and a one-sentence reason for each code; \nLlmSampleCoded{} of them received both codes. The prompt was fixed after a pilot of 200 abstracts that excluded 100 of the gold standard questions, and every request, response and charge is kept with the hash of the prompt (\texttt{llm/} in the repository). For the whole archive (\nFrameNetwork{} network evening-news segments among the \nArchiveSegments{} with an abstract) the model returned labels only; the run covers \nYearsPpi{} of the \nStableYears{} years of the span. Each year's estimate in Figure \ref{fig:shares} is the model's share over every network segment in that year, corrected by the inverse-probability-weighted average of the difference between the posterior and the model's code on the sampled segments, with the standard error of that correction \citep{angelopoulos2023, angelopoulos2026ppipp, egami2023, egami2026dsl, rister2025}. A code the model left blank counts as not belonging to the class, which the correction allows for as it does any other error. Because the model's share is taken over the whole archive rather than a sample, the correction is the only source of sampling variance. The correction is valid whatever the model's errors because the sampled segments were drawn with known probabilities \citep{egami2023}; counting the model's codes without it would be biased in the way that counting classifier labels is \citep{hopkins2010, fong2021}. The posterior that stands in for the truth is itself an estimate from noisy codes; \citet{chew2026noisy} treat that case with a separately adjudicated subsample, which we do not have.
+
+\section{The Measurement Model}
+\label{appendix:measurement}
+
+We coded the abstracts of the news segments for geographic scope (local, national, international) and news type (soft vs. hard news). (See \ref{appendix:coding_scheme} for coding scheme and \ref{appendix:screenshots} for screenshots of the coding scheme, examples, instructions, and a sample question with the instrument.) By soft news, we mean ``information that is either personally useful or merely entertaining'' \citep[129n1]{zaller2003new}.\footnote{By soft news, we mean the precise content of the news as opposed to ``soft news media''---shows that primarily carry soft news but sometimes carry hard news (e.g., \cite{baum2006oprah}). Of the dimensions on which the hard--soft distinction has been drawn, topic, focus and style \citep{reinemann2012, otto2017}, our scheme codes the topic.}
+
+We crowdsourced the coding of these abstracts using \textit{Figure Eight} (now \textit{Appen}). Three different coders coded each broadcast abstract; \nCoders{} coders contributed \nJudgments{} codings. The number of sampled news abstracts coded by a coder ranges between \judgmentsMin{} and \judgmentsMax. The mean is \judgmentsMean.
+
+To check the crowd labels, we coded \nGoldItems{} randomly chosen questions ourselves and included those as gold standard questions in the survey.\footnote{The replication data include the reference labels.} The fewest gold standard questions that a coder had to field was \goldMin. Any answer from a coder who answered less than 80\% on the gold standard questions was replaced by an answer from a coder who got 80\% or more of the gold standard questions correct.\footnote{In the released codings, \nCodersBelowEighty{} coders score below 80\% on one of the two gold-standard questions, almost all on geographic focus.} The average score on gold standard questions for the type of news and geographic focus was \goldNews\% and \goldGeo\%, respectively.
+
+All three coders agreed on the geographic scope of \unanGeo\% of the segments and on the news classification of \unanNews\%; two coders drawn at random agree \pairGeo\% and \pairNews\% of the time. Krippendorff's $\alpha$ for the tasks is \alphaGeo{} and \alphaNews, respectively, and Fleiss's $\kappa$ is \kappaGeo{} and \kappaNews{} (Table \ref{tab:reliability}).
+
+\begin{table}[htbp]
+\centering\TableStyle
+\caption{Agreement among the three coders of each segment}
+\label{tab:reliability}
+\input{../tabs/reliability.tex}
+\end{table}
+
+The simplest way to read the votes is to assign each story the label given by the majority and to set aside the stories on which no two coders agree, which sacrifices \nNewsUnlabelled{} rows for the type of news and \nGeoUnlabelled{} rows for the geographic focus (\nNewsNotClear{} and \nGeoNotClear{} of these are rows where the majority said the label was not clear). The majority label understates soft news. Coders miss soft stories far more often than they miscode hard ones: the measurement model below estimates that a coder recognizes \humanSoftRecall\% of soft stories and \humanHardRecall\% of hard ones. A story with one soft vote in three is therefore not simply hard.
+
+We also had a large language model code every abstract under the same coding scheme (Meta's Muse Spark, \texttt{muse-spark-1.3-contributor}, thirty abstracts per request, the scheme in \ref{appendix:coding_scheme} as the prompt; see \ref{appendix:llm}). Such models match or beat crowd coders on some annotation tasks and fall short on others, so their codes need task-specific validation \citep{gilardi2023, ziems2024, pangakis2025, halterman2025}; the gold standard questions and the three crowd codes provide it here. On the gold standard questions in the sample it scores \llmGoldNews\% on the type of news and \llmGoldGeo\% on geographic focus, and it recognizes \llmSoftRecall\% of the soft stories. By these measures it applies the written scheme at least as well as a crowd coder, and better on the rarer classes (Table \ref{tab:confusion}); the gold answers and the model both follow the scheme as written, so part of that agreement is a shared reading of the text.
+
+We combine the three coders' votes, the model's code, and our own gold standard answers in a measurement model \citep[following][but pooling the crowd coders into one rater]{dawid1979}: each kind of rater has a matrix of probabilities of giving each answer for each true class, the gold answers are held to be correct, and every story receives a posterior probability of each class (\ref{appendix:measurement}; on such models for crowd codes see \citealp{passonneau2014, paun2018, benoit2016}). Our estimates use these probabilities. Their standard errors reflect the sampling of segments and treat the fitted measurement model as known. The majority labels are reported beside them (Table \ref{tab:anchors_methods}).
+
+Table \ref{tab:confusion} gives the fitted probabilities of each answer by true class for the human coders, pooled, and for the language model. The two differ most on soft and local stories: a coder recognizes \humanSoftRecall\% of soft stories and \humanLocalRecall\% of local ones, the model \llmSoftRecall\% and \llmLocalRecall\%; both recognize \llmHardRecall\% of hard stories. Table \ref{tab:measurement_models} compares the model with one confusion matrix for all coders, the model with one per coder, and the majority label, each fitted to the crowd codes alone, by how well each predicts the \nLlmGold{} gold standard answers in the sample, which are left out of the fit (log loss \logLossShared, \logLossPerCoder{} and \logLossMajority{} for the type of news); the pooled model is used throughout. Table \ref{tab:anchors_methods} gives the shares of soft and local news in selected years under the measurement model and under the majority labels.
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Probability of each answer, by true class (percent)}
+\label{tab:confusion}
+\adjustbox{max width=\linewidth}{\input{../tabs/confusion.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{How well each model predicts the gold standard answers held out of the fit}
+\label{tab:measurement_models}
+\adjustbox{max width=\linewidth}{\input{../tabs/measurement_models.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Shares of airtime in selected years under the measurement model, under the majority labels, and from the language model's codes for the whole archive corrected by the sample (``archive''; percent, standard errors in parentheses)}
+\label{tab:anchors_methods}
+\adjustbox{max width=\linewidth}{\input{../tabs/anchors_methods.tex}}
+\end{table}
+
+\clearpage
+\section{An Alternative Definition of Soft News}
+\label{appendix:definitions}
+
+The paper's coding scheme defines soft news by topic. The two-question rubric asks two questions of each story instead: whether it substantively concerns public affairs or collective governance, and whether it develops broader social conditions or consequences rather than remaining with particular people and events. Under that rubric a story is soft only when the answer to both is no, hard only when both are yes, and otherwise sits in between. The same language model coded every sampled abstract by both questions with the rubric's own validator, which requires a verbatim excerpt for each positive answer; \nAltCoded{} of the \nAltTotal{} network evening-news abstracts in the span received both answers and \nAltUncoded{} did not, mostly because an excerpt was not verbatim, a share that rises from \altUncodedYA\% of airtime in \anchorA{} to \altUncodedYF\% in \anchorF{} as abstracts grow longer. Those abstracts are left out of the shares below.
+
+Figure \ref{fig:definitions} and Table \ref{tab:definitions} fit the same curve to each reading, with the paper's weights and span. The rubric's shares are shares of the airtime it could code; on those same abstracts the paper's measure gives \altPaperCodedYA\% in \anchorA{} and \altPaperCodedYF\% in \anchorF, a change of \altPaperCodedChange{} points. The shares of stories answering only one question and of stories the rubric could not code are shares of all airtime. Of the airtime the topic list calls hard, \altTopicHardNeither\% is about neither public affairs nor social consequences and \altTopicHardOneAxis\% is about one but not the other; of the airtime the topic list calls soft, \altTopicSoftNeither\% is about neither. The topic list and the public-affairs question give different levels because they treat some crime, accident, trial, and business stories differently. Figure \ref*{other-fig:definitions_main} traces the public-affairs and social-consequences shares over the intervening years.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{definitions}
+  \caption{Share of network evening-news airtime under each reading of soft news, \stableFirst--\stableLast, with 95\% bands}
+  \label{fig:definitions}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{definitions_status}
+  \caption{Stories that answer only one of the two questions, and stories the rubric could not code, as shares of airtime}
+  \label{fig:definitions_status}
+\end{figure}
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Share of airtime at the first and last year of the span under each reading (percent, standard errors in parentheses)}
+\label{tab:definitions}
+\adjustbox{max width=\linewidth}{\input{../tabs/definitions_anchors.tex}}
+\end{table}
+
+\clearpage
+\section{Change over Time}
+\label{appendix:time}
+
+For Figure \ref*{other-fig:local_slopes}, we use \texttt{incline} version 2.0.0\footnote{\url{https://pypi.org/project/incline/2.0.0/}} to fit a local straight line at each calendar year. With a Gaussian bandwidth of $h$ years, an observation $h$ years away receives about 61\% of the weight of the focal year. A larger bandwidth describes change over a longer span. Near the ends of the series the fit draws more heavily on observations from one side. We supply the estimated sampling variance of each year's airtime share, treating sampling errors as independent across year strata. The bands describe uncertainty in the smoothed slopes conditional on the codes. They do not account for a change over time in what the abstracts record or how the model interprets them.
+
+For the missing-label check, we include the airtime of every eligible sampled story in each year's denominator. Assigning all uncoded stories in a year to other subjects gives a lower limit for its public-affairs share. Assigning them all to public affairs gives an upper limit. A fitted slope is a weighted sum of annual shares. To maximize it we use the upper limit in years with positive slope weights and the lower limit in years with negative weights. Reversing the assignments minimizes the slope. Among coded stories, the fitted change is \publicCodedRate{} percentage points per decade. Across all assignments of the missing labels, the fitted change ranges from \missingLower{} to \missingUpper{} percentage points per decade. Repeating the calculation separately at every year with nine-year Gaussian weights gives a maximum upper limit of \missingLocalUpper{} points per year. These bounds allow for every assignment of missing labels, holding the observed sample, weights, and existing labels fixed. Sampling uncertainty and errors among classified stories are separate questions.
+
+For the sampled stories we fit a natural cubic spline with four degrees of freedom to each outcome as a function of year, using the sample's stratification and weights, over \stableFirst--\stableLast. For reference the tables give fitted values at \anchorA, \anchorB, \anchorC, \anchorD, \anchorE{} and \anchorF. Table \ref{tab:anchors_sensitivity} reads the soft and local curves at the first and last year under three and six degrees of freedom, under a local-linear smoother with a five-year bandwidth, and over the full 1968--2019 span, both with the archive's own mix of networks and with the three networks weighted equally in every year (Figure \ref{fig:shares_full}). Over the full span the soft-news share in 2019 is \softFullLast\% with the archive's composition and \softFullLastBalanced\% with the networks weighted equally; local news is \localFullLast\% and \localFullLastBalanced\%. Figure \ref{fig:shares_channels} fits one curve per network. Table \ref{tab:periods} gives the period averages under both ways of reading the votes.
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Soft and local news at the first and last year of the span under alternative curves (percent, standard errors in parentheses)}
+\label{tab:anchors_sensitivity}
+\adjustbox{max width=\linewidth}{\input{../tabs/anchors_sensitivity.tex}}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{shares_full}
+  \caption{Curves fitted to every sampled year, 1968--2019, with the archive's mix of networks and with the networks weighted equally. Shaded: \stableFirst--\stableLast, the years with stable archive coverage to which the paper's curves are fitted.}
+  \label{fig:shares_full}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{shares_channels}
+  \caption{One curve per network, \stableFirst--\stableLast}
+  \label{fig:shares_channels}
+\end{figure}
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Period averages of the share of airtime under the measurement model and under the majority labels (percent, standard errors in parentheses)}
+\label{tab:periods}
+\input{../tabs/periods.tex}
+\end{table}
+
+\clearpage
+\section{After 2014}
+\label{appendix:extension}
+
+Figure \ref{fig:extension} shows every year the archive covers. The sample runs to \gapLast, so the paper's estimator, the language model's codes for every segment corrected by the sample, gives a share for every year to \gapLast. From \gapFirst{} to \gapLast, though, CBS and NBC are thinly indexed, and the shares for those years are mostly ABC's. From \extFirst{} every network is again indexed about as fully as in the paper's span, through \extLastFull; \extPartial{} runs to May.
+
+For \extFirst--\extPartial{} there is no sample, so we correct the model's share by its error rates instead. If the model codes a soft story as soft with probability $s$ and another story as soft with probability $f$, a share $q$ of airtime coded soft by the model implies a true share of $(q - f)/(s - f)$. We estimate $s$ and $f$ on the sampled network segments of \calibrationFirst--\calibrationLast, the sample years closest to the ones being estimated, weighting by airtime and the sampling weights, with each segment's posterior probability standing in for the truth. Standard errors come from \calibrationReplicates{} bootstrap replicates of the sample design and cover only the uncertainty in the two rates.
+
+The rates are not constant. The model codes \softFprPeriodOne\% of other news as soft in \periodFirstOne--\periodLastOne, \softFprPeriodTwo\% in \periodFirstTwo--\periodLastTwo{} and \softFprPeriodThree\% in \periodFirstThree--\periodLastThree; for local news the corresponding rates are \localFprPeriodOne\%, \localFprPeriodTwo\% and \localFprPeriodThree\%. Table \ref{tab:extension_validation} shows what that does to the correction out of time: rates from \validationCalFirst--\validationCalLast{} applied to the model's codes for \validationFirst--\validationLast{} overstate soft news by \softValGap{} points on average against the paper's estimator, and by as much as \softValGapMax{} points in a single year; the model's uncorrected share is off by \softValGapRaw{} points. For local news the correction is off by \localValGap{} points on average and by at most \localValGapMax{} in a year, against \localValGapRaw{} points for the uncorrected share. The soft-news shares after \gapLast{} are therefore rough, and could be off by several points in either direction; the local-news shares are better grounded.
+
+The index also changes form. From \extFirst{} CBS and NBC are indexed as excerpts of the transcript rather than as abstracts; ABC keeps abstracts through 2023. In those years ABC's share of soft news is below the other two networks' every year, by little in \extFirst{} and 2021 and by more in 2022 (Figure \ref{fig:extension_kinds}). Part of that gap may be the format and part the network; these data cannot separate the two.
+
+Soft news falls to \softExtFirst\% of airtime in \extFirst{} and is \softExtLateLo--\softExtLateHi\% in \extLateFirst--\extLateLast, near its level in the 2010s (Table \ref{tab:extension}). Local news is \localExtLo--\localExtHi\% of airtime in \extFirst--\extLastFull. We do not test why \extFirst{} is low; it was the first year of the pandemic and an election year.
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Shares of network evening-news airtime after 2014 (percent, standard errors in parentheses). \gapFirst--\gapLast: the language model's codes corrected by the sample, mostly ABC. \extFirst--\extPartial: the model's share corrected by its error rates in \calibrationFirst--\calibrationLast.}
+\label{tab:extension}
+\input{../tabs/extension.tex}
+\end{table}
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Out-of-time check of the correction: shares in \validationFirst--\validationLast{} corrected by the model's error rates in \validationCalFirst--\validationCalLast, against the paper's estimator for the same year (percent, standard errors in parentheses)}
+\label{tab:extension_validation}
+\adjustbox{max width=\linewidth}{\input{../tabs/extension_validation.tex}}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{extension}
+  \caption{Soft and local news in every year the archive covers. The curve and grey points are the language model's codes for every segment corrected by the sample, with 95\% bands; open grey points are \gapFirst--\gapLast, when CBS and NBC are thinly indexed and the shares are mostly ABC's. Orange points are the model's share corrected by its error rates in \calibrationFirst--\calibrationLast; the open point is \extPartial, January to May. Their intervals cover only the uncertainty in those rates.}
+  \label{fig:extension}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{extension_kinds}
+  \caption{Soft and local news by network, \extFirst--\extPartial, with the form in which the archive indexes each network's segments that year. Shares are corrected by the model's error rates in \calibrationFirst--\calibrationLast; 95\% intervals cover only the uncertainty in those rates.}
+  \label{fig:extension_kinds}
+\end{figure}
+
+\clearpage
+\section{A Replication from Closed Captions}
+\label{appendix:captions}
+
+The Vanderbilt index summarizes each story in an abstract written by an archivist. The Internet Archive's TV News Archive keeps the closed captions of the same newscasts, a minute at a time, from 2009. We used them to estimate the shares again for \captionFirst--\captionLast, with a different source, a different sampling unit and a different coder input, keeping the question and the coding scheme the same.
+
+\textit{Frame.} The frame is every recorded ABC, CBS and NBC evening newscast in the archive, weekday and weekend editions, one recording per network and day: \captionBroadcasts{} broadcasts. Recordings outside the evening, shorter than 25 minutes or longer than 40 are left out.
+
+\textit{Sample.} We sample moments, not stories. A randomly chosen second of airtime falls in a story with probability proportional to the story's length, so the share of sampled moments that fall in soft stories estimates the share of airtime that is soft, the paper's estimand, without measuring any story's length. We drew \captionPerNetworkYear{} moments per network and year, \captionMoments{} in all, stratified by network, year and weekday or weekend, allocated in proportion to recorded minutes and drawn systematically in order of air date. Each moment carries the recorded minutes of its stratum per sampled moment as its weight.
+
+\textit{Coding.} The same language model coded each moment from the captions of the minute it falls in and the minutes on either side, with a marker at the moment's position, under the coding scheme of \ref{appendix:coding_scheme}. It first said what was on air at the marker (a story, the opening headlines or a tease, a commercial, or something else), then coded a story's type of news and geographic focus and quoted the words at the marker. A pilot settled the window: a minute on each side gave the same shares as two, and the whole broadcast made the model lose the marker. \captionStories{} moments fall in stories the model coded as hard or soft news; the estimates below are their weighted shares, with standard errors from the stratified design.
+
+\textit{Checks.} The paper's estimates for \captionOverlapFirst--\captionOverlapLast{} were the benchmark, with a pass rule fixed before the run: the gap pooled over those years is at most \captionTolerance{} points for soft and for local news, and does not trend. The pooled gap is \softCaptionGap{} points for soft news (standard error \softCaptionGapSe) and \localCaptionGap{} for local news (\localCaptionGapSe), and the gap changes by \softCaptionTrend{} (\softCaptionTrendSe) and \localCaptionTrend{} (\localCaptionTrendSe) points a year (Table \ref{tab:captions_overlap}). Story by story, we matched each moment to the Vanderbilt row on air at the same second, using the recording's start time and a clock offset per network estimated from the alignment of commercials and stories (\captionOffsetABC, \captionOffsetCBS{} and \captionOffsetNBC{} seconds for ABC, CBS and NBC), and keeping moments at least \captionMinEdge{} seconds from either end of the row. On the \captionStoryMoments{} such moments, the caption code and the model's code of the Vanderbilt abstract agree on the type of news for \captionNewsAgree\% and on geographic focus for \captionGeographyAgree\% (Table \ref{tab:captions_agreement}). \captionAdInBreak\% of the moments the model calls a commercial fall in a Vanderbilt commercial row, as do \captionUncaptionedInBreak\% of the moments with no captions. Coded a second time as new requests, \captionRetestMoments{} story moments get the same type of news \captionRetestNews\% of the time and the same geographic focus \captionRetestGeography\%.
+
+Table \ref*{other-tab:source_axes} in the article appendix compares the two questions used in Figure \ref*{other-fig:definitions_main}. Each entry averages the annual share of coded story airtime over \captionOverlapFirst--\captionOverlapLast, giving the five years equal weight. For the abstracts the units sampled are stories, weighted by airtime and selection probability. For the captions they are moments of airtime. Both sources use the same coding rubric. The gap includes differences in source material, the broadcasts represented, and the sampled units.
+
+
+
+\textit{Results.} Soft news is \softCaptionFirst\% of news airtime in \captionFirst{} and \softCaptionLast\% in \captionLast; local news rises from \localCaptionFirst\% to \localCaptionLast\% (Figure \ref{fig:captions}, Table \ref{tab:captions}). Under the two-question rubric of \ref{appendix:definitions}, the share not about public affairs is \nonpoliticalCaptionFirst\% in \captionFirst{} and \nonpoliticalCaptionLast\% in \captionLast, and the share about neither public affairs nor social consequences \neitherCaptionFirst\% and \neitherCaptionLast\%; \captionNotnewsUncoded{} story moments could not be coded under the rubric (Table \ref{tab:captions_notnews}). Table \ref{tab:captions_mix} gives the share of recorded time that is news, headlines, commercials and other material.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{captions}
+  \caption{Soft and local news from closed captions, \captionFirst--\captionLast, against the paper's estimates. The curve is the paper's archive-based curve with its 95\% band, shown from 2008; grey points are the paper's yearly estimates and orange points the caption estimates, with 95\% intervals.}
+  \label{fig:captions}
+\end{figure}
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Shares of network evening-news airtime from closed captions (percent, standard errors in parentheses)}
+\label{tab:captions}
+\input{../tabs/captions.tex}
+\end{table}
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Caption estimates against the paper's, \captionOverlapFirst--\captionOverlapLast{} (percent, standard errors in parentheses)}
+\label{tab:captions_overlap}
+\adjustbox{max width=\linewidth}{\input{../tabs/captions_overlap.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Agreement of the caption codes with the code of the Vanderbilt abstract on air at the same second, and with a second coding of the same captions}
+\label{tab:captions_agreement}
+\input{../tabs/captions_agreement.tex}
+\end{table}
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Soft news from closed captions under the topic scheme and the two-question rubric (percent of news airtime, standard errors in parentheses). Not public affairs: the story does not substantively concern public affairs. No social consequences: it does not develop broader social conditions or consequences. Neither: both. Not coded: story moments the rubric could not code, as a share of all story moments.}
+\label{tab:captions_notnews}
+\adjustbox{max width=\linewidth}{\input{../tabs/captions_notnews.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{What is on air at a random moment of a recorded newscast (percent of recorded time, standard errors in parentheses)}
+\label{tab:captions_mix}
+\adjustbox{max width=\linewidth}{\input{../tabs/captions_mix.tex}}
+\end{table}
+
+\clearpage
+\section{Supplementary Results}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.95\linewidth]{shares}
+  \caption{Shares of network evening-news airtime that are soft news and local, national and international news, \stableFirst--\stableLast. Curves are design-weighted splines of the posterior probabilities (blue) and of the majority labels (grey) on year, with 95\% bands. Small points are yearly estimates that combine the language model's codes for every segment in the archive with the sample.}
+  \label{fig:shares}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\TableStyle
+\caption{Share of network evening-news airtime in selected years, from the fitted curve (percent, standard errors in parentheses)}
+\label{tab:anchors}
+\input{../tabs/anchors_airtime.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering\TableStyle
+\caption{Differences in level between channels, holding the year curve common (percentage points, design-based standard errors in parentheses)}
+\label{tab:channels}
+\input{../tabs/channels.tex}
+\end{table}
+\label{appendix:segments}
+
+\begin{table}[H]
+\centering\TableStyle
+\caption{Share of network evening-news segments in selected years, from the fitted curve (percent, standard errors in parentheses)}
+\label{tab:anchors_segment}
+\input{../tabs/anchors_segment.tex}
+\end{table}
+
+As shares of segments rather than of airtime, soft news is \softYFSeg\% in \anchorF{}: soft segments are shorter than hard ones.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{shares_segment}
+  \caption{Shares of segments, from the measurement model and from the majority labels}
+  \label{fig:shares_segment}
+\end{figure}
+
+\clearpage
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,5 @@
+[flake8]
+max-line-length = 120
+extend-ignore = E203
+# The prompt text is hashed verbatim into prompt_sha, so rewrapping it would orphan every recorded code.
+per-file-ignores = measurement.py:E501

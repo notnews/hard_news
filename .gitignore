@@ -1,55 +1,27 @@
-lit/
-notes/
-dev/
-.DS_Store
 .Rhistory
-ms/auto/
-.bbl
-
-# Files 
-full_vandy.csv.zip
-
-# Compiled source #
-###################
-*.com
-*.class
-*.dll
-*.exe
-*.o
-*.so
-
-# Packages #
-############
-# it's better to unpack these files and commit the raw source
-# git has its own built in compression methods
-*.7z
-*.dmg
-*.gz
-*.iso
-*.jar
-*.rar
-*.tar
-
-# Logs and databases #
-######################
-*.log
-*.sql
-*.sqlite
-
-# OS generated files #
-######################
+.RData
+.Rproj.user/
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+renv/library/
+renv/staging/
+ms/*.aux
+ms/*.bbl
+ms/*.blg
+ms/*.fdb_latexmk
+ms/*.fls
+ms/*.log
+ms/*.out
+ms/*.xdv
+data/derived/
+data/archive/
+llm/.venv/
+llm/pilot.csv
+__pycache__/
+llm/pilot_notnews.csv
+llm/pilot_2020_2025.csv
+llm/pilot_captions.csv
 
-### Latex
-*.aux
-*.blg
-*.bbl
-*.out
-*.fls
-*.fdb_latexmk
+ms/*.bcf
+ms/*.run.xml
+ms/*.toc
+ms/*-blx.bib

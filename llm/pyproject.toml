@@ -1,0 +1,28 @@
+[project]
+name = "notwork-llm"
+version = "0.1.0"
+description = "LLM coding of Vanderbilt Television News Archive abstracts under the paper's coding scheme"
+requires-python = ">=3.12"
+dependencies = [
+    "museclient @ git+https://github.com/gojiplus/museclient@2063b1b",
+    "polars>=1.0",
+    "notnews",
+    "internetarchive>=5.12.1",
+    "archive-news-cc @ git+https://github.com/notnews/archive_news_cc@3fef071",
+    "beautifulsoup4>=4.12",
+]
+
+[tool.uv.sources]
+# The two-axis rubric is on the unpushed branch fix/measurement-training (commit 3dd8211) of the local checkout;
+# switch to a git pin once that branch is on GitHub.
+notnews = { path = "../../notnews", editable = false }
+
+[tool.uv]
+package = false
+
+[tool.black]
+line-length = 120
+
+[tool.isort]
+profile = "black"
+line_length = 120

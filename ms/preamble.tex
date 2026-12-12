@@ -1,0 +1,48 @@
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{xcolor}
+\definecolor{fgcolor}{HTML}{333333}
+\color{fgcolor}
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont       = texgyrepagella-bold.otf,
+  ItalicFont     = texgyrepagella-italic.otf,
+  BoldItalicFont = texgyrepagella-bolditalic.otf,
+]
+\setsansfont{texgyreheros-regular.otf}[
+  BoldFont   = texgyreheros-bold.otf,
+  ItalicFont = texgyreheros-italic.otf,
+  Scale      = MatchLowercase,
+]
+\setmonofont{texgyrecursor-regular.otf}[
+  BoldFont = texgyrecursor-bold.otf,
+  Scale    = MatchLowercase,
+]
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[american]{babel}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xr-hyper}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{setspace}
+\newcommand{\papertitle}{Public Affairs on the Network Evening News}
+\newcommand{\paperauthors}{Gaurav Sood \and Daniel Weitzel}
+\hypersetup{pdfauthor={Gaurav Sood and Daniel Weitzel},pdftitle={\papertitle}}
+\setlength{\emergencystretch}{2em}
+\graphicspath{{../figs/}{../docs/instrument/}}
+\input{../tabs/macros.tex}
+\input{../tabs/macros_definitions.tex}
+\input{../tabs/macros_extension.tex}
+\input{../tabs/macros_captions.tex}
+\input{../tabs/macros_joint.tex}
+\input{../tabs/style.tex}
