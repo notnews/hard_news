@@ -17,28 +17,16 @@
 #####################################################################################
 
 
-## Setting working directory
-setwd(githubdir)
-setwd("notwork_news/")
-
-## Libraries 
 library("tidyverse")
 library("texreg")
-library("scales")
-library("lme4")
-
-## Loading the data 
-source("scripts/02_recode.R")
-df_regression <- read_csv("data/coded/sample_coded_long.csv")
+source("scripts/network_sample.R")
 
 ## Regression models 
 ### Preparing the data set - Unit of observation: show
 df_regression_show <-
   df_f8 %>% 
-  filter(special == FALSE) %>% 
   ungroup() %>% 
   dplyr::select(year, channel, news, news_majority, geography, geography_majority, special) %>% 
-  filter(channel %in% c("ABC", "CBS", "NBC")) %>% 
   mutate(soft = ifelse(news_majority == "soft", 1, 0),
          #                               ifelse(news_majority == "hard", 0, NA)),
          international  = ifelse(geography_majority == "international", 1, 0), 
@@ -69,34 +57,40 @@ lm_loc_show_u  <- lm(local ~ as.factor(channel) + scale(year), data = subset(df_
 ## Majority coding
 reg_tab1 <-
   texreg(list(lm_soft_show_m, lm_int_show_m, lm_nat_show_m, lm_loc_show_m),
-         custom.coef.names = c("(Intercept)", "Channel: CBS", "Channel: NBC", "Year"), 
+         custom.coef.names = c("(Intercept)", "Channel: CBS", "Channel: NBC", "Year (standardized)"),
          caption = "Explaining The Provision of Different Types of News by Channel and Year",
          caption.above = TRUE,
          custom.model.names = c("Soft", "International", "National", "Local"),
          label = "tab:news_over_time",
-         digits = 2, include.adjrs = FALSE, include.rmse = FALSE)
+         digits = 3, include.adjrs = FALSE, include.rmse = FALSE)
 print(reg_tab1, file = "tabs/news_over_time.tex")
 
 # Unanimous coding 
 reg_tab2 <- 
   texreg(list(lm_soft_show_u, lm_int_show_u, lm_nat_show_u, lm_loc_show_u),
-         custom.coef.names = c("(Intercept)", "Channel: CBS", "Channel: NBC", "Year"), 
+         custom.coef.names = c("(Intercept)", "Channel: CBS", "Channel: NBC", "Year (standardized)"),
          caption = "Proportion of News Types with unanimous coding",
          caption.above = TRUE,
          custom.model.names = c("Soft", "International", "National", "Local"),
          label = "tab:news_over_time_unanimous",
-         digits = 2, include.adjrs = FALSE, include.rmse = FALSE)
+         digits = 3, include.adjrs = FALSE, include.rmse = FALSE)
 print(reg_tab2, file = "tabs/news_over_time_unanimous.tex")
 
 ## Majority coding for subset of year 1970-2014
 reg_tab3 <- 
-  texreg(list(lm_soft_show_m, lm_int_show_m, lm_nat_show_m, lm_loc_show_m),
-         custom.coef.names = c("(Intercept)", "Channel: CBS", "Channel: NBC", "Year"), 
+  texreg(list(lm_soft_show_my, lm_int_show_my, lm_nat_show_my, lm_loc_show_my),
+         custom.coef.names = c("(Intercept)", "Channel: CBS", "Channel: NBC", "Year (standardized)"),
          caption = "Explaining The Provision of Different Types of News by Channel and Year (1970-2014)",
          caption.above = TRUE,
          custom.model.names = c("Soft", "International", "National", "Local"),
          label = "tab:news_over_time_7014",
-         digits = 2, include.adjrs = FALSE, include.rmse = FALSE)
+         digits = 3, include.adjrs = FALSE, include.rmse = FALSE)
+stopifnot(
+  nobs(lm_soft_show_m) == 3918,
+  nobs(lm_soft_show_my) == 3532,
+  nobs(lm_loc_show_my) == 3359,
+  any(grepl("3532.*3359.*3359.*3359", reg_tab3))
+)
 print(reg_tab3, file = "tabs/news_over_time_19702014.tex")
 
 
