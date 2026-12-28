@@ -15,17 +15,14 @@
 ##
 #####################################################################################
 
-## Setting working directory
-setwd(githubdir)
-setwd("notwork_news/")
-
 ## Libraries 
 library("tidyverse")
 library("scales")
 library("wesanderson")
+library("ggrepel")
 
 ## Load the data
-source("scripts/02_recode.R")
+source("scripts/network_sample.R")
 
 ## Key dates
 president_labels      <- c("Nixon", "Ford", "Carter", "Reagan", "Bush", "Clinton", "Bush", "Obama", "Trump")  
@@ -37,29 +34,17 @@ wars_labels           <- c("Pentagon Papers", "Vietnam War Ends", "Camp David Ac
                            "Gulf War", "Afghanistan", "Iraq", "Iraq War Protests", "Syria")
 
 ## Generating the geography data set
-df_f8_geo <- 
-  df_f8 %>% 
-  filter(channel %in% c("ABC", "CBS", "NBC")) %>% 
-  group_by(year) %>% 
-  add_count() %>% 
-  rename(n_shows = n) %>% 
-  group_by(year, geography_majority) %>% 
-  add_count() %>% 
-  rename(n_news = n) %>% 
-  mutate(prob_geo = n_news/n_shows) %>% 
-  select(year, geography_majority , prob_geo) 
+df_f8_geo <-
+  with(df_f8, annual_shares(year, geography_majority, c("international", "local", "national"))) %>%
+  rename(geography_majority = label, prob_geo = share)
 
-df_f8_geo_unanimous <- 
-  df_f8 %>% 
-  filter(channel %in% c("ABC", "CBS", "NBC")) %>% 
-  group_by(year) %>% 
-  add_count() %>% 
-  rename(n_shows = n) %>% 
-  group_by(year, geography) %>% 
-  add_count() %>% 
-  rename(n_news = n) %>% 
-  mutate(prob_geo = n_news/n_shows) %>% 
-  select(year, geography , prob_geo) 
+df_f8_geo_unanimous <-
+  with(df_f8, annual_shares(year, geography, c("international", "local", "national"))) %>%
+  rename(geography = label, prob_geo = share)
+
+stopifnot(
+  identical(with(subset(df_f8_geo, geography_majority == "local" & prob_geo == 0), year), c(1980L, 1982L))
+)
 
 ## Table of local news per year 
 df_f8_geo %>% 
@@ -80,7 +65,7 @@ df_f8_geo %>%
   filter(geography_majority != "not_clear") %>% 
   filter(!is.na(geography_majority)) %>% 
   ggplot(aes(x = year, y = prob_geo, group = geography_majority, color = geography_majority)) + 
-  geom_line(aes(color = geography_majority), size = 1) +
+  geom_line(aes(color = geography_majority), linewidth = 1) +
   scale_x_continuous(breaks= pretty_breaks(n=15)) +
   scale_y_continuous(breaks= pretty_breaks(n=10)) +
   theme_minimal(base_size = 20) + 
@@ -88,14 +73,15 @@ df_f8_geo %>%
   theme(axis.text.x = element_text(angle = 45, hjust = 1),legend.position = "none") +
   geom_text_repel(aes(label = label), nudge_x = 1, direction = "both", na.rm = TRUE, size = 7) + 
   labs(y= "Proportion of News", x = "Year", color = "Scope")
-ggsave(filename = file.path("figs","fig_geography.pdf"), width = 13.92, height = 9.58)                        
+ggsave("figs/fig_geography.pdf", width = 13.92, height = 9.58)
+ggsave("figs/fig_geography.png", width = 13.92, height = 9.58)
   
 ## Proportion of news by geography - unanimous coding
 df_f8_geo_unanimous %>% 
   filter(geography!= "not_clear") %>% 
   filter(!is.na(geography)) %>% 
   ggplot(aes(x = year, y = prob_geo, group = geography)) + 
-  geom_line(aes(color = geography), size = 1) +
+  geom_line(aes(color = geography), linewidth = 1) +
   scale_x_continuous(breaks= pretty_breaks(n=15)) +
   scale_y_continuous(breaks= pretty_breaks(n=10)) +
   theme_minimal(base_size = 20) + 
@@ -110,7 +96,7 @@ df_f8_geo %>%
   filter(geography_majority == "international") %>% 
   filter(!is.na(geography_majority)) %>% 
   ggplot(aes(x = year, y = prob_geo, group = geography_majority)) + 
-  geom_line(aes(color = geography_majority), size = 1) +
+  geom_line(aes(color = geography_majority), linewidth = 1) +
   geom_vline(xintercept = wars_years , linetype = "dashed", color = "darkgrey") +
   annotate("text", x = wars_years, y = c(0.38, 0.36, 0.39, 0.58, 0.55, 0.45, 0.47, 0.395, 0.4), label = wars_labels) +
   scale_x_continuous(breaks= pretty_breaks(n=15)) +
@@ -127,7 +113,7 @@ df_f8_geo %>%
   filter(geography_majority == "national") %>% 
   filter(!is.na(geography_majority)) %>% 
   ggplot(aes(x = year, y = prob_geo, group = geography_majority)) + 
-  geom_line(aes(color = geography_majority), size = 1) +
+  geom_line(aes(color = geography_majority), linewidth = 1) +
   geom_vline(xintercept = presidential_election, linetype = "longdash", color = "darkgrey") +
   scale_x_continuous(breaks= pretty_breaks(n=15)) +
   scale_y_continuous(breaks= pretty_breaks(n=10)) +
@@ -148,7 +134,7 @@ df_f8_geo %>%
   filter(geography_majority == "national") %>% 
   filter(!is.na(geography_majority)) %>% 
   ggplot(aes(x = year, y = prob_geo, group = geography_majority)) + 
-  geom_line(aes(color = geography_majority), size = 1) +
+  geom_line(aes(color = geography_majority), linewidth = 1) +
   geom_vline(xintercept = midterm_election, linetype = "dotdash", color = "darkgrey") +
   scale_x_continuous(breaks= pretty_breaks(n=15)) +
   scale_y_continuous(breaks= pretty_breaks(n=10)) +

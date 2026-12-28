@@ -25,7 +25,7 @@ library("scales")
 library("wesanderson")
 
 ## Load the data
-source("scripts/02_recode.R")
+source("scripts/03_recode.R")
 df_econ          <- read_csv("data/econ/gdp_change.csv")
 president_labels <- c("Nixon", "Ford", "Carter", "Reagan", "Bush", "Clinton", "Bush", "Obama", "Trump")  
 president_years  <- c(1971.5, 1975.5, 1979, 1985, 1991, 1997, 2005, 2013, 2019)
